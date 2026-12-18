@@ -108,5 +108,13 @@ const ACTS = [
   { id: 'letter', vi: 'Chữ còn thiếu', art: 'e:🔤', how: 'Từ bị mất một chữ cái. Nhìn hình, nghe từ rồi chọn chữ còn thiếu.' },
   { id: 'train', vi: 'Toa tàu chữ', art: 'e:🚂', how: 'Các toa tàu bị xếp lộn xộn. Chạm hai toa để đổi chỗ cho đến khi thành từ đúng.' },
   { id: 'fly', vi: 'Bay qua cổng', art: 'e:🪁', how: 'Chạm màn hình để Moo bay lên, thả tay để Moo hạ xuống. Bay qua cổng có từ đúng!' },
+  { id: 'cups', vi: 'Úp ly', art: 'e:🥤', how: 'Nhớ ly nào giấu từ cần tìm. Các ly sẽ đổi chỗ thật nhanh, nhìn theo rồi chạm đúng ly!' },
+  { id: 'dice', vi: 'Cờ thang', art: 'e:🎲', how: 'Trả lời đúng thì được đổ xúc xắc. Moo đi trên bàn cờ, gặp thang thì leo lên. Về đích là thắng!' },
+  { id: 'duel', vi: 'Thi tài hai bạn', art: 'e:🤝', how: 'Hai bạn chơi chung một máy: mỗi bạn một nửa màn hình. Ai chạm đúng trước được một điểm!' },
+  { id: 'write', vi: 'Nghe viết', art: 'e:📝', how: 'Nghe Moo đọc một từ rồi gõ lại từng chữ cái. Gõ sai thì Moo giữ lại các chữ đúng.' },
+  { id: 'lock', vi: 'Ổ khóa chữ', art: 'e:🔐', how: 'Xoay từng bánh chữ cho đúng từ của hình, rồi bấm Mở khóa.' },
+  { id: 'scratch', vi: 'Cào thẻ', art: 'e:🪙', how: 'Dùng ngón tay cào lớp bạc để xem hình bên dưới. Đoán được rồi thì chọn ngay!', small: 'Dùng ngón tay cào lớp bạc để xem hình, rồi chạm vào hình giống vậy.' },
+  { id: 'zoom', vi: 'Phóng to thu nhỏ', art: 'e:🔭', how: 'Hình được phóng thật to rồi nhỏ dần. Nhìn ra là hình gì thì chọn ngay, càng sớm càng giỏi!' },
+  { id: 'flash', vi: 'Chớp mắt', art: 'e:📸', how: 'Vài hình lóe lên rồi biến mất. Nhớ thật kỹ rồi chọn lại đủ các hình vừa thấy.' },
   { id: 'race', vi: 'Đua ghe', art: 'e:🚣', how: 'Thử thách cuối chặng! Trả lời thật nhanh để Moo về đích trước cá sấu.' }
 ];
