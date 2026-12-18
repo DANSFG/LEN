@@ -9,8 +9,8 @@ const mix = (list, r) => { const a = [...list]; for (let i = a.length - 1; i > 0
 const FIRST = { a3: ['pop', 'shadow', 'match', 'mole', 'puzzle', 'find', 'catch', 'gone'], a5: ['pop', 'match', 'mole', 'puzzle', 'find', 'catch', 'gone'], a7: ['pop', 'match', 'mole', 'find', 'catch', 'gone'] };
 const THEN = { a3: ['run', 'maze', 'fish', 'truth', 'simon', 'sling', 'spell', 'frog', 'snake'], a5: ['run', 'maze', 'fish', 'truth', 'simon', 'sling', 'spell', 'frog', 'snake', 'search'], a7: ['run', 'maze', 'fish', 'truth', 'simon', 'sling', 'spell', 'frog', 'snake', 'search', 'order'] };
 // Chủ đề từ vựng: mỗi chặng rút 8 trò nhận biết và 9 trò vận dụng, chỉ lấy trò hợp với các từ của chặng đó.
-const KNOW = ['pop', 'match', 'mole', 'find', 'catch', 'gone', 'bingo', 'sort', 'shadow', 'puzzle', 'link', 'drum', 'torch', 'goal', 'feed', 'mystery', 'cups', 'scratch', 'zoom', 'flash', 'firefly', 'conveyor', 'spot', 'pot', 'bowling', 'market', 'hop', 'swipe', 'where', 'spinner', 'garden', 'allof', 'photo', 'halves', 'show', 'snap', 'echo', 'ears'];
-const APPLY = ['run', 'maze', 'fish', 'truth', 'simon', 'sling', 'tower', 'spell', 'frog', 'snake', 'hang', 'search', 'gap', 'order', 'wheel', 'cross', 'letter', 'train', 'fly', 'dice', 'write', 'lock', 'rocket', 'label', 'rain', 'initial', 'climb', 'domino', 'tictac', 'trace', 'vowel', 'typefall'];
+const KNOW = ['pop', 'match', 'mole', 'find', 'catch', 'gone', 'bingo', 'sort', 'shadow', 'puzzle', 'link', 'drum', 'torch', 'goal', 'feed', 'mystery', 'cups', 'scratch', 'zoom', 'flash', 'firefly', 'conveyor', 'spot', 'pot', 'bowling', 'market', 'hop', 'swipe', 'where', 'spinner', 'garden', 'allof', 'photo', 'halves', 'show', 'snap', 'echo', 'ears', 'meaning', 'odd', 'chef', 'piano', 'snowman', 'junction', 'elevator', 'pair', 'fireworks', 'doors', 'ring', 'orchard', 'cake'];
+const APPLY = ['run', 'maze', 'fish', 'truth', 'simon', 'sling', 'tower', 'spell', 'frog', 'snake', 'hang', 'search', 'gap', 'order', 'wheel', 'cross', 'letter', 'train', 'fly', 'dice', 'write', 'lock', 'rocket', 'label', 'rain', 'initial', 'climb', 'domino', 'tictac', 'trace', 'vowel', 'typefall', 'caps', 'howlong', 'abc', 'correct', 'join', 'last', 'reveal', 'dive', 'tug', 'crowd', 'spellout', 'hear', 'riddle'];
 
 // Cùng một trò nhưng mỗi chặng hỏi một kiểu: nghe, nhìn hình, đọc chữ hoặc dịch nghĩa.
 const MODES = {
@@ -19,7 +19,7 @@ const MODES = {
   a7: [['snd', 'txt'], ['pic', 'txt'], ['txt', 'pic'], ['vi', 'txt']]
 };
 const MODE_NOTE = { 'snd-pic': 'Nghe rồi chọn hình', 'both-pic': 'Nhìn mẫu rồi chọn hình', 'txt-pic': 'Đọc chữ rồi chọn hình', 'pic-txt': 'Nhìn hình rồi chọn chữ', 'snd-txt': 'Nghe rồi chọn chữ', 'vi-txt': 'Dịch sang tiếng Anh' };
-const FIXED = new Set(['learn', 'story', 'read', 'shadow', 'match', 'puzzle', 'simon', 'spell', 'frog', 'snake', 'search', 'order', 'race', 'find', 'gone', 'truth', 'sort', 'hang', 'gap', 'link', 'torch', 'wheel', 'cross', 'letter', 'train', 'write', 'lock', 'scratch', 'zoom', 'flash', 'spot', 'label', 'rain', 'market', 'initial', 'count', 'hop', 'swipe', 'domino', 'tictac', 'paint', 'trace', 'echo', 'ears', 'halves', 'vowel', 'typefall']);
+const FIXED = new Set(['caps', 'howlong', 'abc', 'correct', 'meaning', 'join', 'last', 'odd', 'reveal', 'chef', 'crowd', 'spellout', 'hear', 'riddle', 'learn', 'story', 'read', 'shadow', 'match', 'puzzle', 'simon', 'spell', 'frog', 'snake', 'search', 'order', 'race', 'find', 'gone', 'truth', 'sort', 'hang', 'gap', 'link', 'torch', 'wheel', 'cross', 'letter', 'train', 'write', 'lock', 'scratch', 'zoom', 'flash', 'spot', 'label', 'rain', 'market', 'initial', 'count', 'hop', 'swipe', 'domino', 'tictac', 'paint', 'trace', 'echo', 'ears', 'halves', 'vowel', 'typefall']);
 const actOf = id => ACTS.find(a => a.id === id);
 
 // Từ của một chặng, hợp tuổi: bé 3–4 tuổi học tối đa 8 từ và ưu tiên từ có hình.
@@ -56,6 +56,18 @@ function fit(id, rows, age, extra = []) {
     case 'typefall': return age === 'a7' ? spelled(/^[a-z]{2,7}$/, 4) : null;
     case 'write': return age === 'a3' ? null : spelled(/^[a-z]{3,8}$/, 4);
     case 'lock': return age === 'a3' ? null : spelled(/^[a-z]{3,5}$/, 3);
+    case 'caps': case 'howlong': return age === 'a3' ? null : spelled(/^[a-z]{2,8}$/, 4);
+    case 'abc': { const s = rows.filter(r => /^[a-z]/.test(r[0])); return age === 'a3' || new Set(s.map(r => r[0][0])).size < 4 ? null : s; }
+    case 'correct': return age === 'a3' ? null : spelled(/^[a-z]{3,9}$/, 3);
+    case 'meaning': return age === 'a3' ? null : some(rows.filter(r => r[1]), 4);
+    case 'join': return age === 'a3' ? null : spelled(/^[a-z]{4,10}$/, 3);
+    case 'last': return age === 'a3' ? null : spelled(/^[a-z]{1,8}[a-df-z]$/, 4);
+    case 'reveal': return age === 'a3' ? null : spelled(/^[a-z]{3,10}$/, 4);
+    case 'spellout': return age === 'a3' ? null : spelled(/^[a-z]{2,7}$/, 3);
+    case 'hear': return age === 'a3' ? null : some(rows.filter(r => r[2] && r[2].toLowerCase().includes(r[0].toLowerCase())), 4);
+    case 'riddle': return age === 'a7' ? spelled(/^[a-z]{3,10}$/, 4) : null;
+    case 'odd': case 'crowd': return some(pics, 3);
+    case 'chef': case 'piano': case 'elevator': case 'doors': case 'orchard': case 'ring': case 'cake': case 'dive': return some(rows, 4);
     case 'mystery': return some(rows, 5);
     case 'link': return some(rows, 4);
     case 'wheel': case 'train': return age === 'a3' ? null : spelled(/^[A-Z]?[a-z]{2,7}$/, 4);
@@ -95,7 +107,7 @@ function partner(t, r) {
   return { t: p, rows: mix(p.units.slice(0, 4).flatMap(x => x.words).filter(x => x[5] === 'n' && hasPic(x) && !own.has(x[0])), r).slice(0, 14) };
 }
 
-const SMALL_TARGET = new Set(['cups', 'firefly', 'conveyor', 'pot', 'bowling', 'spinner', 'photo', 'snap', 'garden', 'allof', 'pop', 'mole', 'catch', 'fish', 'run', 'sling', 'simon', 'maze', 'drum', 'goal', 'fly']);
+const SMALL_TARGET = new Set(['dive', 'piano', 'fireworks', 'orchard', 'cake', 'ring', 'junction', 'elevator', 'doors', 'cups', 'firefly', 'conveyor', 'pot', 'bowling', 'spinner', 'photo', 'snap', 'garden', 'allof', 'pop', 'mole', 'catch', 'fish', 'run', 'sling', 'simon', 'maze', 'drum', 'goal', 'fly']);
 // free: chơi tự do, kể cả chủ đề khởi đầu cũng lọc từ theo trò.
 function build(t, rows, actId, r, hard, bg, seed, free = false) {
   const loose = t.group || t.mixed || free;
@@ -129,12 +141,12 @@ function lesson(t, u, actId) {
 
 // Góc trò chơi: chọn trò nào cũng được, từ lấy ngẫu nhiên trong một chủ đề hoặc trộn mọi chủ đề.
 const MIX = { id: 'mix', vi: 'Trộn tất cả', group: 0, mixed: true, cover: ['e:🎲'], units: [] };
-const FREE = [...new Set(['paint', 'count', 'tictac', 'show', 'typefall', 'cups', 'dice', 'duel', 'write', 'lock', 'scratch', 'zoom', 'flash', 'goal', 'feed', 'drum', 'torch', 'mystery', 'link', 'fly', 'wheel', 'cross', 'train', 'letter', 'pop', 'bingo', 'tower', 'sort', 'hang', 'gap', ...KNOW, ...APPLY, 'race'])];
+const FREE = [...new Set(['piano', 'cake', 'fireworks', 'snowman', 'odd', 'chef', 'dive', 'tug', 'riddle', 'paint', 'count', 'tictac', 'show', 'typefall', 'cups', 'dice', 'duel', 'write', 'lock', 'scratch', 'zoom', 'flash', 'goal', 'feed', 'drum', 'torch', 'mystery', 'link', 'fly', 'wheel', 'cross', 'train', 'letter', 'pop', 'bingo', 'tower', 'sort', 'hang', 'gap', ...KNOW, ...APPLY, 'race'])];
 function freeRows(t) {
   const small = level().id === 'a3', rows = t.mixed ? TOPICS.filter(x => x.group).flatMap(rowsOf) : rowsOf(t), seen = new Set();
   return shuffle(rows).filter(x => { if (small && !hasPic(x)) return false; const k = [x[0].toLowerCase(), clean(x[1]), x[6]].filter(Boolean); if (k.some(q => seen.has(q))) return false; k.forEach(q => seen.add(q)); return true; });
 }
-const canPlay = (t, id) => { const n = t.mixed ? 99 : 0; return (n || fit(id, rowsOf(t), level().id)) && !(level().id === 'a3' && ['hang', 'search', 'gap', 'order', 'wheel', 'cross', 'letter', 'train', 'write', 'lock', 'label', 'rain', 'initial', 'domino', 'vowel', 'typefall'].includes(id)) && !(['order', 'typefall'].includes(id) && level().id !== 'a7') && !(id === 'sort' && !t.group); };
+const canPlay = (t, id) => { const n = t.mixed ? 99 : 0; return (n || fit(id, rowsOf(t), level().id)) && !(level().id === 'a3' && ['hang', 'search', 'gap', 'order', 'wheel', 'cross', 'letter', 'train', 'write', 'lock', 'label', 'rain', 'initial', 'domino', 'vowel', 'typefall', 'caps', 'howlong', 'abc', 'correct', 'meaning', 'join', 'last', 'reveal', 'spellout', 'hear', 'riddle'].includes(id)) && !(['order', 'typefall', 'riddle'].includes(id) && level().id !== 'a7') && !(['sort', 'odd'].includes(id) && !t.group); };
 function freeLesson(t, actId) {
   const all = freeRows(t), rows = (fit(actId, all, level().id) || all).slice(0, actId === 'bingo' ? 16 : 12), r = Math.random;
   const bg = any(t.mixed ? ['day', 'sunset', 'forest', 'beach', 'space', 'river'] : t.units.map(x => x.bg));
