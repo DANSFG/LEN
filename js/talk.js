@@ -6,7 +6,7 @@ const PARTS = [
   ['Sở hữu, Số lượng & Vị trí', 'Possession, Quantity & Location'], ['Hỏi – Đáp & Bày tỏ cảm xúc', 'Q&A, Preferences & Feelings'], ['Hội thoại tình huống thực tế', 'Mini-Dialogues']
 ];
 const TENSE = { s: 'Hiện tại đơn', c: 'Hiện tại tiếp diễn', p: 'Quá khứ đơn', f: 'Tương lai gần' };
-const WHO = { 'Mẹ': '👩', 'Ba': '👨', 'Bé': '🧒', 'Cô giáo': '👩‍🏫', 'Bác sĩ': '🧑‍⚕️', 'Bạn': '👦', 'Ông': '👴', 'Bà': '👵' };
+const WHO = { 'Mẹ': '👩', 'Ba': '👨', 'Bé': '🧒', 'Cô giáo': '👩‍🏫', 'Bác sĩ': '🧑‍⚕️', 'Bạn': '👦', 'Ông': '👴', 'Bà': '👵', 'Anh': '🧑', 'Chị': '👧', 'Chú': '🧔', 'Cô': '👩‍🦰', 'Cô bán hàng': '👩‍💼', 'Bác bán hàng': '🧑‍🍳', 'Thầy': '👨‍🏫', 'Em bé': '👶' };
 const talkTopics = () => TOPICS.filter(t => t.group === 1 || t.group === 2);
 
 // Ghi chú trong câu: **từ** là từ vựng (**hands=hand** khi chữ hiện khác từ gốc), _cụm_ là cấu trúc ngữ pháp.
@@ -68,7 +68,7 @@ function talkTopic(t) {
   app.innerHTML = `${topBar(`Chủ đề ${no}: ${t.vi}`, 'talk')}
     <p class="lead2">${T.rows.length} mẫu câu và ${T.talks.length} đoạn hội thoại. Bấm vào câu tiếng Anh để nghe. Chữ <b>đậm</b> là từ vựng của chủ đề, chữ <i>nghiêng</i> là cấu trúc câu, phần <mark>[trong ngoặc]</mark> ba mẹ và bé tự thay từ khác.</p>
     <h2>Trò chơi luyện câu</h2>
-    <div class="path tgames">${TGAMES.map(g => `<a class="stop" href="#talk-${t.id}-${g.id}"><span class="leafy">${pic(g.art)}</span><b>${g.vi}</b>${starRow(S.talk?.[`${t.id}-${g.id}`] || 0)}</a>`).join('')}</div>
+    <div class="path tgames">${TGAMES.filter(g => canTalk(T, g)).map(g => `<a class="stop" href="#talk-${t.id}-${g.id}"><span class="leafy">${pic(g.art)}</span><b>${g.vi}</b>${starRow(S.talk?.[`${t.id}-${g.id}`] || 0)}</a>`).join('')}</div>
     <nav class="parts" aria-label="Các nhóm mẫu câu">${PARTS.map((p, i) => `<button data-p="${i + 1}">${i + 1}. ${p[0]}</button>`).join('')}</nav>
     <div class="talkbody">${PARTS.slice(0, 5).map((p, i) => `<section class="part" id="part${i + 1}"><h2>${i + 1}. ${p[0]} <small lang="en">${p[1]}</small></h2>
       <table class="ttable"><thead><tr><th>Mẫu câu tiếng Anh</th><th>Khung câu mở rộng</th><th>Nghĩa tiếng Việt</th><th>Ngữ cảnh áp dụng</th></tr></thead><tbody>${T.rows.filter(r => r.part === i + 1).map(talkRow).join('')}</tbody></table></section>`).join('')}
@@ -82,7 +82,7 @@ function talkTopic(t) {
 }
 
 function talkPlay(t, g) {
-  const T = TALK[t.id], C = { bg: t.units[0].bg, lv: level(), t }; use(rowsOf(t));
+  const T = TALK[t.id], C = { bg: t.units[0].bg, lv: level(), t }; if (!canTalk(T, g)) return talkTopic(t); use(rowsOf(t));
   app.className = 'play ' + tone(t);
   app.innerHTML = `<header class="top"><a class="round" href="#talk-${t.id}" aria-label="Về chủ đề">${icon('close')}</a><h1>${g.vi}</h1><div class="pips" role="img" aria-label="Tiến độ"></div></header><div class="stage t-${g.id}"></div>`;
   const stage = $('.stage'), pips = $('.pips');
@@ -122,6 +122,34 @@ const avatar = who => pic('e:' + (WHO[who] || '🙂'));
 const askOpts = (opts, ok, html) => `<div class="topts">${opts.map(x => `<button data-ok="${x === ok ? 1 : 0}" lang="en">${html(x)}</button>`).join('')}</div>`;
 // Chạm lựa chọn: sai thì rung và tính một lần nhầm, đúng thì khóa cả lượt (bé chạm hai lần cũng không nhảy câu) rồi gọi win(nút).
 const choose = (box, onWrong, win) => { let done = false; tapIn(box, b => { if (done) return; if (b.dataset.ok !== '1') { b.disabled = true; buzz(); shake(b); onWrong(b); return; } done = true; $$('button', box).forEach(x => x.disabled = true); win(b); }); };
+// Dữ liệu cho từng trò, dùng chung cho trò chơi và cho việc kiểm tra chủ đề có đủ câu để chơi không.
+const qaOf = T => T.rows.filter(r => r.en.includes(' – ')).map(r => { const [q, a] = r.en.split(' – '), [vq, va = ''] = r.vi.split(' – '); return { q, a, vq, va }; });
+const chopOf = (T, lv) => {
+  const pick = max => { const seen = new Set(); return T.rows.map(r => talkText(r.en.split(' – ')[0]).replace(/[.,!?"“”]/g, '').replace(/\s+/g, ' ').trim()).filter(s => { const k = s.split(' '); if (seen.has(s) || k.length < 2 || k.length > max || s.replace(/ /g, '').length > 26) return false; seen.add(s); return true; }); };
+  if (lv.id !== 'a3') return pick(6);
+  const short = pick(3); return short.length >= 4 ? short : pick(4); // bé 3–4 tuổi: câu 2–3 từ, thiếu thì nới lên 4 từ
+};
+const mooOf = T => {
+  const pics = new Map(); T.rows.forEach(r => talkWords(r.en).forEach(k => { const row = ROWS.get(k.w) || ROWS.get(k.w.toLowerCase()); if (row && hasPic(row)) pics.set(k.w, row); }));
+  const one = r => !/^don'?t/i.test(talkText(r.en)) && !r.en.includes(' – ') && talkWords(r.en).length === 1 && pics.has(talkWords(r.en)[0].w);
+  const acts = T.rows.filter(r => r.part === 3 && one(r));
+  return { pics, acts: acts.length >= 4 ? acts : T.rows.filter(one) };
+};
+const asmOf = T => {
+  const frame = p => { const m = p.split(' – ')[0].match(/^(.*?)\[[^\]]+\](.*)$/); if (!m || m[2].includes('[')) return null; const tidy = x => x.replace(/\s*\+\s*/g, ' ').trim(); return [tidy(m[1]), tidy(m[2])]; };
+  const items = T.rows.map(r => ({ r, f: frame(r.pat), k: talkWords(r.en) })).filter(x => x.f && x.k.length === 1 && !x.r.en.includes(' – '));
+  return { items, frames: [...new Map(items.map(x => [x.f.join('_'), x.f])).values()], wordsAll: [...new Set(items.map(x => x.k[0].show))] };
+};
+const TALK_OK = {
+  chat: T => T.talks.some(d => d.lines.some(l => l.who === 'Bé')) && T.talks.flatMap(d => d.lines).filter(l => l.who === 'Bé').length >= 3,
+  timemachine: T => new Set(T.rows.map(r => r.tense).filter(Boolean)).size >= 2,
+  pingpong: T => qaOf(T).length >= 4,
+  chop: T => chopOf(T, level()).length >= 3,
+  comic: T => T.talks.length > 0,
+  moosays: T => { const m = mooOf(T); return m.acts.length >= 2 && m.pics.size >= 4; },
+  assemble: T => { const a = asmOf(T); return a.items.length >= 3 && a.frames.length >= 3 && a.wordsAll.length >= 3; }
+};
+const canTalk = (T, g) => !TALK_OK[g.id] || TALK_OK[g.id](T);
 const doneMsg = (slips, what) => slips ? `Bé hoàn thành ${what}, có ${slips} lần chọn lại.` : `Bé hoàn thành ${what} mà không nhầm lần nào!`;
 
 const TPLAY = {
@@ -183,7 +211,7 @@ const TPLAY = {
 
   /* Bóng bàn hỏi đáp: Moo đánh câu hỏi sang, bé chọn câu đáp để đánh trả */
   pingpong(T, stage, hud, C) {
-    const qa = T.rows.filter(r => r.en.includes(' – ')).map(r => { const [q, a] = r.en.split(' – '), [vq, va] = r.vi.split(' – '); return { q, a, vq, va }; }), n = Math.min(8, qa.length), list = deal(qa, n); let i = 0, slips = 0, rally = 0;
+    const qa = qaOf(T), n = Math.min(8, qa.length), list = deal(qa, n); let i = 0, slips = 0, rally = 0;
     hud.steps(n); hud.at(0);
     stage.innerHTML = `${scene('room', [], 'bg')}<div class="arena"><div class="table2"><span class="side3 far3">${pic('moo')}</span><p class="qbub" lang="en"></p><span class="ball2"></span><span class="net2"></span><span class="side3 near3">${pic('e:🧒')}</span><b class="rally" aria-live="polite"></b></div><div class="answers"></div></div>`;
     const ball = $('.ball2', stage), qb = $('.qbub', stage), box = $('.answers', stage), score = $('.rally', stage);
@@ -203,7 +231,7 @@ const TPLAY = {
 
   /* Cắt câu: chạm vào khe giữa hai chữ cái để tách các từ */
   chop(T, stage, hud, C) {
-    const seen = new Set(), pool = T.rows.map(r => talkText(r.en.split(' – ')[0]).replace(/[.,!?"“”]/g, '').replace(/\s+/g, ' ').trim()).filter(s => { const k = s.split(' '); if (seen.has(s) || k.length < 2 || k.length > (C.lv.id === 'a3' ? 3 : 6) || s.replace(/ /g, '').length > 26) return false; seen.add(s); return true; });
+    const pool = chopOf(T, C.lv);
     const n = 6, list = deal(pool, n); let i = 0, slips = 0;
     hud.steps(n); hud.at(0);
     const round = () => {
@@ -250,8 +278,7 @@ const TPLAY = {
 
   /* Moo bảo: chỉ làm theo khi Moo nói "Moo says" */
   moosays(T, stage, hud, C) {
-    const pics = new Map(); T.rows.forEach(r => talkWords(r.en).forEach(k => { const row = ROWS.get(k.w); if (row && hasPic(row)) pics.set(k.w, row); }));
-    const acts = T.rows.filter(r => r.part === 3 && !/^don'?t/i.test(talkText(r.en)) && talkWords(r.en).length === 1 && pics.has(talkWords(r.en)[0].w));
+    const { pics, acts } = mooOf(T);
     const n = 8, list = deal(acts, n), traps = new Set(shuffle([...Array(n).keys()]).slice(0, C.lv.id === 'a3' ? 2 : 3)); let i = 0, slips = 0;
     hud.steps(n); hud.at(0);
     const round = () => {
@@ -271,8 +298,7 @@ const TPLAY = {
 
   /* Lắp ráp câu: chọn khung câu rồi chọn từ để ghép thành câu */
   assemble(T, stage, hud, C) {
-    const frame = p => { const m = p.split(' – ')[0].match(/^(.*?)\[[^\]]+\](.*)$/); if (!m || m[2].includes('[')) return null; const tidy = x => x.replace(/\s*\+\s*/g, ' ').trim(); return [tidy(m[1]), tidy(m[2])]; };
-    const items = T.rows.map(r => ({ r, f: frame(r.pat), k: talkWords(r.en) })).filter(x => x.f && x.k.length === 1 && !x.r.en.includes(' – ')), frames = [...new Map(items.map(x => [x.f.join('_'), x.f])).values()], wordsAll = [...new Set(items.map(x => x.k[0].show))];
+    const { items, frames, wordsAll } = asmOf(T);
     const n = Math.min(6, items.length), list = deal(items, n); let i = 0, slips = 0;
     hud.steps(n); hud.at(0);
     const show = f => `${esc(f[0])} <u>___</u> ${esc(f[1])}`.trim();
