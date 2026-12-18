@@ -1,0 +1,103 @@
+// Lưu tiến độ, giọng đọc, âm thanh và các hàm dùng chung.
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const announce = t => { $('#live').textContent = t; };
+
+/* ---------- Tiến độ ---------- */
+const KEY = 'nghe-moo-v1';
+const blank = () => ({ age: null, stars: {}, words: {}, rate: .8 });
+let S = blank();
+try { S = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (_) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+const stat = w => S.words[w] || { ok: 0, no: 0 };
+const mark = (w, ok) => { const s = { ...stat(w) }; ok ? s.ok++ : s.no++; S.words[w] = s; save(); };
+const STICKER_AT = 3;
+const hasSticker = w => stat(w).ok >= STICKER_AT;
+// Kết quả của bản cũ (6 bài mỗi chủ đề) chuyển thành bài của chặng 1.
+for (const key of Object.keys(S.stars)) { const m = key.match(/^([a-z]+)-([a-z]+)$/); if (m) { S.stars[`${m[1]}-1-${m[2]}`] = S.stars[key]; delete S.stars[key]; } }
+const level = () => AGES.find(x => x.id === S.age) || AGES[1];
+const setAge = id => { S.age = id; S.rate = level().rate; save(); };
+
+/* ---------- Dọn dẹp khi đổi màn hình ---------- */
+let bin = [];
+const onLeave = f => bin.push(f);
+const later = (f, ms) => { const id = setTimeout(f, ms); onLeave(() => clearTimeout(id)); return id; };
+const listen = (el, ev, f, o) => { el.addEventListener(ev, f, o); onLeave(() => el.removeEventListener(ev, f, o)); };
+const loop = f => {
+  let last = performance.now(), id, on = true;
+  const tick = now => { if (!on) return; f(Math.min(.05, (now - last) / 1000)); last = now; if (on) id = requestAnimationFrame(tick); };
+  id = requestAnimationFrame(tick);
+  const stop = () => { on = false; cancelAnimationFrame(id); };
+  onLeave(stop); return stop;
+};
+const cleanup = () => { const b = bin; bin = []; b.forEach(f => f()); hush(); };
+
+/* ---------- Giọng đọc tiếng Anh ---------- */
+const synth = window.speechSynthesis;
+let voice = null, voicesSeen = 0, waited = false;
+function pickVoice() {
+  const v = synth ? synth.getVoices() : [];
+  voicesSeen = v.length;
+  const en = v.filter(x => /^en/i.test(x.lang));
+  voice = en.find(x => /natural|google us|samantha|aria|jenny|zira/i.test(x.name)) || en.find(x => /en[-_]us/i.test(x.lang)) || en[0] || null;
+  document.documentElement.classList.toggle('novoice', noVoice());
+}
+const noVoice = () => !synth || (!voice && (voicesSeen > 0 || waited));
+if (synth) { pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice); }
+setTimeout(() => { waited = true; pickVoice(); }, 2500);
+
+let sayToken = 0, sayTimers = [], utter = null;
+function hush() { sayToken++; sayTimers.forEach(clearTimeout); sayTimers = []; if (synth) synth.cancel(); }
+// onWord(i) báo đang đọc tới chữ thứ i (để tô sáng trong truyện).
+function say(text, { rate = S.rate, onWord, onEnd } = {}) {
+  hush();
+  const me = sayToken, words = text.split(' ');
+  const done = () => { if (me === sayToken) { sayTimers.forEach(clearTimeout); sayTimers = []; onEnd?.(); } };
+  const guess = () => {
+    let t = 0;
+    words.forEach((w, i) => { sayTimers.push(setTimeout(() => me === sayToken && onWord?.(i), t)); t += (170 + w.length * 55) / rate; });
+    return t;
+  };
+  if (noVoice()) { sayTimers.push(setTimeout(done, guess() + 200)); return; }
+  const u = utter = new SpeechSynthesisUtterance(text);
+  u.lang = voice?.lang || 'en-US'; if (voice) u.voice = voice; u.rate = rate; u.pitch = 1.1;
+  let real = false, begun = false;
+  if (onWord) {
+    const begin = () => { if (!begun && me === sayToken) { begun = true; return guess(); } };
+    u.onstart = begin; sayTimers.push(setTimeout(begin, 1500)); // trình duyệt chặn tiếng thì vẫn tô chữ
+    u.onboundary = ev => {
+      if (me !== sayToken || (ev.name && ev.name !== 'word')) return;
+      if (!real) { real = true; sayTimers.forEach(clearTimeout); sayTimers = []; }
+      onWord(text.slice(0, ev.charIndex + 1).split(' ').length - 1);
+    };
+  }
+  // Máy không phát được tiếng: vẫn tô chữ theo nhịp đọc rồi mới kết thúc.
+  u.onend = u.onerror = () => {
+    if (onWord && !begun && me === sayToken) { sayTimers.forEach(clearTimeout); begun = true; sayTimers = []; const t = guess(); sayTimers.push(setTimeout(done, t + 200)); }
+    else done();
+  };
+  synth.speak(u);
+}
+
+/* ---------- Tiếng động ---------- */
+let ac;
+function beep(notes) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    notes.forEach(([f, at, len]) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len);
+    });
+  } catch (_) {}
+}
+const ding = () => beep([[660, 0, .16], [880, .09, .22]]);
+const buzz = () => beep([[240, 0, .16], [200, .1, .2]]);
+const fanfare = () => beep([[523, 0, .2], [659, .13, .2], [784, .26, .2], [1047, .39, .45]]);
+
+const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
