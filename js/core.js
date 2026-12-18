@@ -38,11 +38,14 @@ const cleanup = () => { const b = bin; bin = []; b.forEach(f => f()); hush(); };
 /* ---------- Giọng đọc tiếng Anh ---------- */
 const synth = window.speechSynthesis;
 let voice = null, voicesSeen = 0, waited = false;
+const VOICE_RANK = [/natural/i, /google us english/i, /(samantha|ava|allison|susan|karen).*(premium|enhanced)/i, /google uk english female/i, /samantha|ava|allison|karen|moira/i, /aria|jenny|libby|sonia/i, /google/i, /zira/i, /mark/i, /david/i];
 function pickVoice() {
   const v = synth ? synth.getVoices() : [];
   voicesSeen = v.length;
   const en = v.filter(x => /^en/i.test(x.lang));
-  voice = en.find(x => /natural|google us|samantha|aria|jenny|zira/i.test(x.name)) || en.find(x => /en[-_]us/i.test(x.lang)) || en[0] || null;
+  // Ưu tiên giọng nghe rõ, tự nhiên nhất có trên máy: giọng "Natural" của Microsoft, giọng Google, giọng chất lượng cao của Apple; giọng máy cũ (Zira, David) để sau cùng.
+  const rank = x => { const i = VOICE_RANK.findIndex(r => r.test(x.name)); return (/en[-_](us|gb)/i.test(x.lang) ? 0 : 100) + (i < 0 ? VOICE_RANK.length : i); };
+  voice = [...en].sort((a, b) => rank(a) - rank(b))[0] || null;
   document.documentElement.classList.toggle('novoice', noVoice());
 }
 const noVoice = () => !synth || (!voice && (voicesSeen > 0 || waited));

@@ -20,7 +20,7 @@ function home() {
   const n = nextUp(), fresh = !total();
   app.className = 'home';
   app.innerHTML = `<section class="hero">${homeScene()}
-      <header class="brand"><h1>Nghé Moo</h1><nav><a href="#games">Góc trò chơi</a><a href="#words">Sổ từ</a><a href="#album">Hình dán <b>${stickers(ALL)}</b></a><a href="#parents">Góc ba mẹ</a></nav></header>
+      <header class="brand"><h1>Nghé Moo</h1><nav><a href="#games">Góc trò chơi</a><a href="#talk">Mẫu câu</a><a href="#words">Sổ từ</a><a href="#album">Hình dán <b>${stickers(ALL)}</b></a><a href="#parents">Góc ba mẹ</a></nav></header>
       <div class="greet"><button class="bigmoo" id="moo" aria-label="Chào Moo">${pic('moo')}</button>
         <div class="bubble"><p><b lang="en">Hello! I am Moo.</b> ${n ? (fresh ? 'Cùng học tiếng Anh với mình nhé!' : `Bé đã có ${total()} sao. Mình học tiếp nào!`) : 'Bé đã làm hết các bài. Giỏi quá!'}</p>
         ${n ? `<a class="btn" href="${n.href}">${fresh ? 'Bắt đầu' : `Bài ${n.no}: ${n.act.vi}`}${icon('next')}</a>` : '<a class="btn" href="#album">Xem hình dán</a>'}</div></div>
@@ -162,7 +162,8 @@ function route() {
   const [a, b, d] = location.hash.slice(1).split('-'), t = TOPICS.find(x => x.id === a), u = b - 1;
   const act = t && t.units[u] && unitPlan(t, u).find(x => x.act.id === d)?.act;
   const ft = b === 'mix' ? MIX : TOPICS.find(x => x.id === b);
-  if (a === 'games') { if (ft && FREE.includes(d) && canPlay(ft, d)) play(ft, null, actOf(d)); else games(b); }
+  if (a === 'talk') { const tt = TOPICS.find(x => x.id === b && TALK[x.id]), g = TGAMES.find(x => x.id === d); if (tt && g) talkPlay(tt, g); else if (tt) talkTopic(tt); else talkHome(); }
+  else if (a === 'games') { if (ft && FREE.includes(d) && canPlay(ft, d)) play(ft, null, actOf(d)); else games(b); }
   else if (a === 'words') words(b); else if (a === 'album') album(b);
   else if (act) play(t, u, act); else if (t && t.units[u]) unit(t, u); else if (t) topic(t); else if (a === 'parents') parents(); else home();
   scrollTo(0, 0);
