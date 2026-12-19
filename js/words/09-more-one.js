@@ -192,7 +192,7 @@ addTopic('health', 'Health & Illness', 'Sức khỏe và bệnh tật', 3, '🩺
 # Thấy không khỏe|room
 sick|adj|sɪk|ốm|I'm sick, I can't go to school.|Con ốm, không đi học được.|🤒
 fever|n|ˈfiːvər|sốt|The baby has a fever.|Em bé bị sốt.|🥵
-cold|n|koʊld|cảm lạnh|I caught a cold last week.|Tuần trước tôi bị cảm.|🤧
+cold|n|koʊld|cảm lạnh|I caught a cold last week.|Tuần trước tôi bị cảm.|
 cough|n|kɔːf|ho|Her cough is getting worse.|Cơn ho của cô ấy nặng hơn.|😮‍💨
 headache|n|ˈhedeɪk|đau đầu|Loud music gives me a headache.|Nhạc to làm tôi đau đầu.|🤕
 stomachache|n|ˈstʌməkeɪk|đau bụng|I ate too much and got a stomachache.|Tôi ăn nhiều quá nên đau bụng.
@@ -236,7 +236,7 @@ food poisoning|n|ˈfuːd ˌpɔɪzənɪŋ|ngộ độc thức ăn|He got food poi
 asthma|n|ˈæzmə|hen suyễn|She has asthma and can't run far.|Cô ấy bị hen, không chạy xa được.|🫁
 insect bite|n|ˈɪnsekt baɪt|vết côn trùng cắn|The insect bite is red and itchy.|Vết côn trùng cắn đỏ và ngứa.|🐜
 # Triệu chứng|sunset
-sneeze|v|sniːz|hắt hơi|Cover your nose when you sneeze.|Hắt hơi nhớ che mũi.|🙊
+sneeze|v|sniːz|hắt hơi|Cover your nose when you sneeze.|Hắt hơi nhớ che mũi.|🤧
 vomit|v|ˈvɑːmɪt|nôn|I feel like I will vomit.|Tôi thấy buồn nôn.|🤮
 shiver|v|ˈʃɪvər|run vì lạnh|He shivers because of the fever.|Cậu bé run vì sốt.|🥶
 dizzy|adj|ˈdɪzi|chóng mặt|Sit down if you feel dizzy.|Chóng mặt thì ngồi xuống.|😵‍💫
@@ -388,7 +388,7 @@ plan|n|plæn|kế hoạch|What's the plan for today?|Kế hoạch hôm nay thế
 # Ở sân bay|day
 airport|n|ˈerpɔːrt|sân bay|Dad drives us to the airport.|Bố chở chúng tôi ra sân bay.|🛫
 airplane|n|ˈerpleɪn|máy bay|The airplane has three hundred seats.|Máy bay có ba trăm ghế.|✈️
-flight|n|flaɪt|chuyến bay|Our flight is at noon.|Chuyến bay của chúng tôi lúc giữa trưa.|🕛
+flight|n|flaɪt|chuyến bay|Our flight is at noon.|Chuyến bay của chúng tôi lúc giữa trưa.|🛩️
 gate|n|ɡeɪt|cửa lên máy bay|Go to gate number six.|Đi đến cửa số sáu.|🚪
 seat|n|siːt|chỗ ngồi|My seat is next to the window.|Chỗ tôi cạnh cửa sổ.|💺
 luggage|n|ˈlʌɡɪdʒ|hành lý|Where is our luggage?|Hành lý của mình đâu?|🛄

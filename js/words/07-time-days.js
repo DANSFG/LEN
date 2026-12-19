@@ -225,7 +225,7 @@ Halloween|n|ˌhæloʊˈiːn|lễ hóa trang Halloween|We wear funny clothes at H
 pumpkin|n|ˈpʌmpkɪn|quả bí ngô|Cut a face in the pumpkin.|Khoét hình mặt người trên quả bí.|🎃
 ghost|n|ɡoʊst|con ma|He dressed up as a ghost.|Cậu ấy hóa trang thành ma.|👻
 witch|n|wɪtʃ|phù thủy|The witch rides a broom.|Phù thủy cưỡi chổi.|🧙‍♀️
-costume|n|ˈkɑːstuːm|đồ hóa trang|My costume is a tiger.|Đồ hóa trang của tôi là con hổ.|🐯
+costume|n|ˈkɑːstuːm|đồ hóa trang|My costume is a tiger.|Đồ hóa trang của tôi là con hổ.|🦸
 mask|n|mæsk|mặt nạ|Take off your mask, please.|Bỏ mặt nạ ra đi.|🎭
 vampire|n|ˈvæmpaɪər|ma cà rồng|The vampire is afraid of garlic.|Ma cà rồng sợ tỏi.|🧛
 candy|n|ˈkændi|kẹo|The kids ask for candy.|Bọn trẻ đi xin kẹo.|🍬

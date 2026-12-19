@@ -21,7 +21,7 @@ submarine|n|ˌsʌbməˈriːn|tàu ngầm|A submarine travels under the sea.|Tàu
 airplane|n|ˈerpleɪn|máy bay|The airplane is above the clouds.|Máy bay ở trên những đám mây.|✈️
 helicopter|n|ˈhelɪkɑːptər|trực thăng|The helicopter landed on the roof.|Trực thăng đáp xuống mái nhà.|🚁
 rocket|n|ˈrɑːkɪt|tên lửa|The rocket flew to the moon.|Tên lửa bay lên mặt trăng.|🚀
-hot air balloon|n|ˌhɑːt ˈer bəluːn|khinh khí cầu|We flew in a hot air balloon.|Chúng tôi bay trên khinh khí cầu.|🎈
+hot air balloon|n|ˌhɑːt ˈer bəluːn|khinh khí cầu|We flew in a hot air balloon.|Chúng tôi bay trên khinh khí cầu.|
 parachute|n|ˈpærəʃuːt|dù nhảy|His parachute opened safely.|Dù của anh ấy mở an toàn.|🪂
 cable car|n|ˈkeɪbl kɑːr|cáp treo|Take the cable car up the mountain.|Đi cáp treo lên núi.|🚡
 # Xe đặc biệt|sunset
@@ -199,7 +199,7 @@ ocean|n|ˈoʊʃn|đại dương|Whales live in the ocean.|Cá voi sống ở đ�
 beach|n|biːtʃ|bãi biển|We built a sandcastle on the beach.|Chúng tôi xây lâu đài cát trên bãi biển.|🏖️
 island|n|ˈaɪlənd|hòn đảo|Nobody lives on that island.|Không ai sống trên hòn đảo đó.|🏝️
 wave|n|weɪv|con sóng|A big wave hit the boat.|Con sóng lớn đánh vào thuyền.|🏄
-sand|n|sænd|cát|There's sand in my shoes.|Giày tôi dính cát.|⏳
+sand|n|sænd|cát|There's sand in my shoes.|Giày tôi dính cát.|
 coast|n|koʊst|bờ biển|We drove along the coast.|Chúng tôi lái xe dọc bờ biển.
 bay|n|beɪ|vịnh|Ha Long Bay is beautiful.|Vịnh Hạ Long rất đẹp.|🛥️
 # Vùng đất|sunset
@@ -338,7 +338,7 @@ waterproof|adj|ˈwɔːtərpruːf|chống nước|My watch is waterproof.|Đồng
 make|v|meɪk|làm ra|We make toys from old boxes.|Chúng tôi làm đồ chơi từ hộp cũ.|🛠️
 break|v|breɪk|làm vỡ|Don't break the glass.|Đừng làm vỡ cốc.|💔
 bend|v|bend|bẻ cong|You can bend this wire.|Bạn bẻ cong được sợi dây này.|↩️
-burn|v|bɜːrn|đốt, cháy|Wood can burn.|Gỗ cháy được.|♨️
+burn|v|bɜːrn|đốt, cháy|Wood can burn.|Gỗ cháy được.|
 melt|v|melt|tan chảy|The snow began to melt.|Tuyết bắt đầu tan.|🫠
 recycle|v|ˌriːˈsaɪkl|tái chế|We recycle paper at school.|Ở trường chúng tôi tái chế giấy.|♻️
 reuse|v|ˌriːˈjuːz|dùng lại|I reuse plastic bottles.|Tôi dùng lại chai nhựa.|🔁

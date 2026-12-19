@@ -113,7 +113,7 @@ toothbrush|n|ˈtuːθbrʌʃ|bàn chải đánh răng|My toothbrush is blue.|Bàn
 toothpaste|n|ˈtuːθpeɪst|kem đánh răng|We're out of toothpaste.|Nhà hết kem đánh răng rồi.
 mouthwash|n|ˈmaʊθwɔːʃ|nước súc miệng|Use mouthwash after brushing.|Súc miệng sau khi đánh răng.
 floss|n|flɔːs|chỉ nha khoa|The dentist told me to use floss.|Nha sĩ bảo tôi dùng chỉ nha khoa.
-cup|n|kʌp|cốc|There's a cup by the sink.|Có cái cốc cạnh bồn rửa.|🥤
+cup|n|kʌp|cốc|There's a cup by the sink.|Có cái cốc cạnh bồn rửa.|
 mirror|n|ˈmɪrər|gương|She looked in the mirror.|Cô ấy soi gương.|🪞
 # Tắm gội|sea
 soap|n|soʊp|xà phòng|Wash your hands with soap.|Rửa tay bằng xà phòng.|🧼
@@ -141,7 +141,7 @@ perfume|n|pərˈfjuːm|nước hoa|Your perfume smells lovely.|Nước hoa của
 nail polish|n|ˈneɪl ˌpɑːlɪʃ|sơn móng tay|I like pink nail polish.|Tôi thích sơn móng tay hồng.|💅
 eyeliner|n|ˈaɪlaɪnər|kẻ mắt|She uses black eyeliner.|Cô ấy dùng kẻ mắt đen.
 # Chăm sóc da|beach
-sunscreen|n|ˈsʌnskriːn|kem chống nắng|Put on sunscreen before you go out.|Bôi kem chống nắng trước khi ra ngoài.|🌞
+sunscreen|n|ˈsʌnskriːn|kem chống nắng|Put on sunscreen before you go out.|Bôi kem chống nắng trước khi ra ngoài.|
 lotion|n|ˈloʊʃn|sữa dưỡng da|This lotion is for dry skin.|Sữa dưỡng này dùng cho da khô.
 face wash|n|ˈfeɪs wɑːʃ|sữa rửa mặt|I use face wash twice a day.|Tôi dùng sữa rửa mặt hai lần một ngày.
 lip balm|n|ˈlɪp bɑːm|son dưỡng môi|My lips are dry, I need lip balm.|Môi tôi khô, tôi cần son dưỡng.
@@ -167,7 +167,7 @@ credit card|n|ˈkredɪt kɑːrd|thẻ tín dụng|Can I pay by credit card?|Tôi
 bag|n|bæɡ|túi|This bag is heavy.|Cái túi này nặng.|👜
 charger|n|ˈtʃɑːrdʒər|bộ sạc|Can I borrow your charger?|Cho tôi mượn bộ sạc nhé?|🔌
 # Đồ mang đi ra ngoài|river
-water bottle|n|ˈwɔːtər ˌbɑːtl|bình nước|Fill your water bottle.|Đổ đầy bình nước đi.|🍼
+water bottle|n|ˈwɔːtər ˌbɑːtl|bình nước|Fill your water bottle.|Đổ đầy bình nước đi.|🥤
 umbrella|n|ʌmˈbrelə|ô, dù|Take an umbrella, it may rain.|Mang ô đi, có thể mưa đấy.|☂️
 mask|n|mæsk|khẩu trang|Wear a mask on the bus.|Đeo khẩu trang trên xe buýt.|😷
 hand sanitizer|n|ˈhænd ˌsænɪtaɪzər|nước rửa tay khô|She always has hand sanitizer.|Cô ấy luôn có nước rửa tay khô.
@@ -179,11 +179,11 @@ diaper|n|ˈdaɪpər|tã, bỉm|Change the baby's diaper.|Thay tã cho em bé.|�
 pacifier|n|ˈpæsɪfaɪər|ti giả|The baby wants his pacifier.|Em bé đòi ti giả.
 bib|n|bɪb|yếm ăn|Put a bib on the baby.|Đeo yếm cho em bé.
 stroller|n|ˈstroʊlər|xe đẩy em bé|The baby fell asleep in the stroller.|Em bé ngủ trong xe đẩy.
-baby bottle|n|ˈbeɪbi ˌbɑːtl|bình sữa|Wash the baby bottle well.|Rửa bình sữa cho sạch.|🥛
+baby bottle|n|ˈbeɪbi ˌbɑːtl|bình sữa|Wash the baby bottle well.|Rửa bình sữa cho sạch.|🍼
 teddy bear|n|ˈtedi ber|gấu bông|She sleeps with her teddy bear.|Cô bé ôm gấu bông ngủ.|🧸
 blanket|n|ˈblæŋkɪt|chăn|This blanket is so soft.|Cái chăn này mềm quá.
 # Việc chăm sóc bản thân|room
-brush|v|brʌʃ|chải, đánh (răng)|Brush your hair before school.|Chải tóc trước khi đi học.|🖌️
+brush|v|brʌʃ|chải, đánh (răng)|Brush your hair before school.|Chải tóc trước khi đi học.|
 wash|v|wɑːʃ|rửa, gội|I wash my face every morning.|Sáng nào tôi cũng rửa mặt.|💦
 shave|v|ʃeɪv|cạo|Dad shaves every day.|Ngày nào bố cũng cạo râu.
 clean|adj|kliːn|sạch|My hands are clean now.|Tay tôi sạch rồi.|✨
@@ -213,9 +213,9 @@ roof|n|ruːf|mái nhà|Rain came through the roof.|Mưa dột qua mái nhà.
 stairs|n|sterz|cầu thang|Don't run on the stairs.|Đừng chạy trên cầu thang.|🪜
 balcony|n|ˈbælkəni|ban công|We have plants on the balcony.|Nhà tôi trồng cây ở ban công.
 # Nơi khác quanh nhà|sunset
-yard|n|jɑːrd|sân|The dog is in the yard.|Con chó ở ngoài sân.|🐕
+yard|n|jɑːrd|sân|The dog is in the yard.|Con chó ở ngoài sân.|🏡
 garage|n|ɡəˈrɑːʒ|ga-ra|The car is in the garage.|Ô tô ở trong ga-ra.|🚗
-gate|n|ɡeɪt|cổng|Someone is at the gate.|Có ai ở ngoài cổng.|⛩️
+gate|n|ɡeɪt|cổng|Someone is at the gate.|Có ai ở ngoài cổng.|
 hallway|n|ˈhɔːlweɪ|hành lang|Leave your shoes in the hallway.|Để giày ở hành lang.
 basement|n|ˈbeɪsmənt|tầng hầm|It's dark in the basement.|Tầng hầm tối lắm.
 attic|n|ˈætɪk|gác mái|Old toys are in the attic.|Đồ chơi cũ ở trên gác mái.

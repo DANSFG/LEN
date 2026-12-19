@@ -33,7 +33,7 @@ peeler|n|ˈpiːlər|cái gọt vỏ|The peeler is in the drawer.|Cái gọt vỏ
 strainer|n|ˈstreɪnər|cái rây, rổ lọc|Pour the noodles into the strainer.|Đổ mì ra rổ.
 rolling pin|n|ˈroʊlɪŋ pɪn|cây cán bột|Flatten the dough with a rolling pin.|Cán bột bằng cây cán bột.
 # Hộp và chai|river
-bottle|n|ˈbɑːtl|chai|Recycle the empty bottle.|Đem tái chế cái chai rỗng.|🍼
+bottle|n|ˈbɑːtl|chai|Recycle the empty bottle.|Đem tái chế cái chai rỗng.|
 jar|n|dʒɑːr|lọ, hũ|The jar of honey is empty.|Hũ mật ong hết rồi.|🫙
 can|n|kæn|lon, hộp thiếc|Open a can of corn.|Mở một hộp ngô.|🥫
 lunch box|n|ˈlʌntʃ bɑːks|hộp cơm|Don't forget your lunch box.|Đừng quên hộp cơm.|🍱
@@ -41,19 +41,19 @@ thermos|n|ˈθɜːrməs|phích nước, bình giữ nhiệt|The thermos keeps te
 bucket|n|ˈbʌkɪt|xô|Fill the bucket with water.|Đổ đầy nước vào xô.|🪣
 plastic bag|n|ˌplæstɪk ˈbæɡ|túi ni lông|I don't want a plastic bag.|Tôi không cần túi ni lông.|🛍️
 # Thiết bị nhà bếp|room
-refrigerator|n|rɪˈfrɪdʒəreɪtər|tủ lạnh|The milk is in the refrigerator.|Sữa ở trong tủ lạnh.|🧊
+refrigerator|n|rɪˈfrɪdʒəreɪtər|tủ lạnh|The milk is in the refrigerator.|Sữa ở trong tủ lạnh.|
 stove|n|stoʊv|bếp|Turn off the stove.|Tắt bếp đi.|🔥
-oven|n|ˈʌvn|lò nướng|The cake is in the oven.|Bánh đang ở trong lò.|🥧
+oven|n|ˈʌvn|lò nướng|The cake is in the oven.|Bánh đang ở trong lò.|
 microwave|n|ˈmaɪkrəweɪv|lò vi sóng|Heat it in the microwave.|Hâm nóng bằng lò vi sóng.
 rice cooker|n|ˈraɪs ˌkʊkər|nồi cơm điện|The rice cooker is on.|Nồi cơm điện đang bật.|🍚
 blender|n|ˈblendər|máy xay sinh tố|Put the fruit in the blender.|Cho trái cây vào máy xay.
 toaster|n|ˈtoʊstər|máy nướng bánh mì|Two slices are in the toaster.|Có hai lát trong máy nướng.|🍞
 dishwasher|n|ˈdɪʃwɔːʃər|máy rửa bát|Load the dishwasher, please.|Xếp bát vào máy rửa đi.
 # Thiết bị trong nhà|day
-washing machine|n|ˈwɑːʃɪŋ məˌʃiːn|máy giặt|The washing machine is noisy.|Máy giặt ồn quá.|👕
-fan|n|fæn|quạt điện|Turn on the fan, it's hot.|Bật quạt lên, nóng quá.|🌀
+washing machine|n|ˈwɑːʃɪŋ məˌʃiːn|máy giặt|The washing machine is noisy.|Máy giặt ồn quá.|
+fan|n|fæn|quạt điện|Turn on the fan, it's hot.|Bật quạt lên, nóng quá.|
 air conditioner|n|ˈer kənˌdɪʃənər|điều hòa|The air conditioner is too cold.|Điều hòa lạnh quá.|❄️
-heater|n|ˈhiːtər|máy sưởi|We use a heater in winter.|Mùa đông nhà tôi dùng máy sưởi.|♨️
+heater|n|ˈhiːtər|máy sưởi|We use a heater in winter.|Mùa đông nhà tôi dùng máy sưởi.|
 vacuum cleaner|n|ˈvækjuːm ˌkliːnər|máy hút bụi|The cat is afraid of the vacuum cleaner.|Con mèo sợ máy hút bụi.
 iron|n|ˈaɪərn|bàn là, bàn ủi|The iron is still hot.|Bàn là còn nóng.
 television|n|ˈtelɪvɪʒn|ti vi|The television is too loud.|Ti vi mở to quá.|📺
@@ -114,7 +114,7 @@ paintbrush|n|ˈpeɪntbrʌʃ|cọ vẽ|Wash the paintbrush after class.|Rửa c�
 paint|n|peɪnt|màu vẽ, sơn|There's paint on your nose.|Mũi bạn dính màu kìa.|🎨
 pencil case|n|ˈpensl keɪs|hộp bút|My pencil case is in my bag.|Hộp bút ở trong cặp tôi.|👝
 sharpener|n|ˈʃɑːrpənər|gọt bút chì|Is there a sharpener here?|Ở đây có gọt bút chì không?
-ink|n|ɪŋk|mực|The pen is out of ink.|Bút hết mực rồi.|🖨️
+ink|n|ɪŋk|mực|The pen is out of ink.|Bút hết mực rồi.|
 # Giấy tờ văn phòng|room
 envelope|n|ˈenvəloʊp|phong bì|Put the letter in an envelope.|Cho thư vào phong bì.|✉️
 folder|n|ˈfoʊldər|bìa hồ sơ|All the papers are in this folder.|Giấy tờ ở hết trong bìa này.|📁
@@ -137,10 +137,10 @@ toolbox|n|ˈtuːlbɑːks|hộp dụng cụ|The toolbox is in the garage.|Hộp d
 # Dụng cụ ngoài trời|day
 ladder|n|ˈlædər|cái thang|Hold the ladder for me.|Giữ thang giúp tôi.|🪜
 rope|n|roʊp|dây thừng|Tie the boat with a rope.|Buộc thuyền bằng dây thừng.|🪢
-shovel|n|ˈʃʌvl|cái xẻng|Dig with this shovel.|Đào bằng cái xẻng này.|🕳️
+shovel|n|ˈʃʌvl|cái xẻng|Dig with this shovel.|Đào bằng cái xẻng này.|
 axe|n|æks|cái rìu|He cut the tree with an axe.|Ông ấy chặt cây bằng rìu.|🪓
 flashlight|n|ˈflæʃlaɪt|đèn pin|Bring a flashlight for camping.|Đi cắm trại nhớ mang đèn pin.|🔦
-hose|n|hoʊz|vòi tưới|Wash the car with the hose.|Rửa xe bằng vòi nước.|🚿
+hose|n|hoʊz|vòi tưới|Wash the car with the hose.|Rửa xe bằng vòi nước.|
 rake|n|reɪk|cái cào|Use the rake for the leaves.|Dùng cào để gom lá.
 chain|n|tʃeɪn|dây xích|The bike chain came off.|Xích xe đạp bị tuột.|⛓️
 # Đo và khâu|room
@@ -156,14 +156,14 @@ magnifying glass|n|ˈmæɡnɪfaɪɪŋ ɡlæs|kính lúp|Look at the ant with a m
 use|v|juːz|dùng|How do you use this?|Cái này dùng thế nào?
 fix|v|fɪks|sửa|Can you fix my bike?|Bạn sửa xe giúp tôi được không?|🛠️
 build|v|bɪld|xây, dựng|They build a tree house.|Họ dựng một ngôi nhà trên cây.|🏗️
-cut|v|kʌt|cắt|Cut along this line.|Cắt theo đường này.|🍕
+cut|v|kʌt|cắt|Cut along this line.|Cắt theo đường này.|
 draw|v|drɔː|vẽ|Draw a picture of your family.|Vẽ một bức tranh về gia đình em.|🖼️
 write|v|raɪt|viết|Write your name here.|Viết tên em vào đây.|✍️
 stick|v|stɪk|dán, dính|Stick the photo on the page.|Dán ảnh vào trang này.|🩹
 measure|v|ˈmeʒər|đo|Measure the door first.|Đo cái cửa trước đã.|📐
 # Ở văn phòng|room
 office|n|ˈɔːfɪs|văn phòng|She works in an office.|Cô ấy làm ở văn phòng.|🏢
-printer|n|ˈprɪntər|máy in|The printer is out of paper.|Máy in hết giấy.
+printer|n|ˈprɪntər|máy in|The printer is out of paper.|Máy in hết giấy.|🖨️
 whiteboard|n|ˈwaɪtbɔːrd|bảng trắng|Write it on the whiteboard.|Viết lên bảng trắng.
 trash bin|n|ˈtræʃ bɪn|sọt rác|Throw it in the trash bin.|Vứt vào sọt rác.|🗑️
 list|n|lɪst|danh sách|I made a shopping list.|Tôi lập danh sách mua sắm.|📝
@@ -248,14 +248,14 @@ drone|n|droʊn|máy bay không người lái|He flies a drone in the park.|Anh �
 projector|n|prəˈdʒektər|máy chiếu|The projector is in the classroom.|Máy chiếu ở trong lớp.|📽️
 game console|n|ˈɡeɪm ˌkɑːnsoʊl|máy chơi game|He got a game console for his birthday.|Sinh nhật cậu ấy được tặng máy chơi game.|🕹️
 calculator|n|ˈkælkjuleɪtər|máy tính bỏ túi|Check it with a calculator.|Tính lại bằng máy tính đi.|🧮
-fan|n|fæn|quạt|The laptop fan is noisy.|Quạt của laptop kêu to.|🌀
+fan|n|fæn|quạt|The laptop fan is noisy.|Quạt của laptop kêu to.|
 alarm|n|əˈlɑːrm|chuông báo|Set an alarm for six.|Đặt báo thức lúc sáu giờ.|⏰
 e-reader|n|ˈiː ˌriːdər|máy đọc sách|I read in bed on my e-reader.|Tôi đọc sách trên giường bằng máy đọc sách.
 # Gọi và mạng xã hội|day
 call|v|kɔːl|gọi điện|Call me when you get home.|Về đến nhà thì gọi cho tôi.|📞
 text|v|tekst|nhắn tin|Text me your address.|Nhắn cho tôi địa chỉ của bạn.
 video call|n|ˈvɪdioʊ kɔːl|cuộc gọi video|We have a video call with Grandma.|Chúng tôi gọi video với bà.|🤳
-post|v|poʊst|đăng bài|She posts photos every day.|Ngày nào cô ấy cũng đăng ảnh.|📮
+post|v|poʊst|đăng bài|She posts photos every day.|Ngày nào cô ấy cũng đăng ảnh.|
 comment|n|ˈkɑːment|bình luận|Leave a comment below.|Để lại bình luận bên dưới.|🗨️
 follow|v|ˈfɑːloʊ|theo dõi|I follow many singers online.|Tôi theo dõi nhiều ca sĩ trên mạng.
 online|adj|ˌɑːnˈlaɪn|trực tuyến|Is he online now?|Cậu ấy đang online không?|🟢

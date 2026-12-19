@@ -81,7 +81,7 @@ sushi|n|ˈsuːʃi|cơm cuộn Nhật|Sushi comes from Japan.|Sushi đến từ N
 taco|n|ˈtɑːkoʊ|bánh taco|I ate a taco for lunch.|Trưa nay tôi ăn bánh taco.|🌮
 curry|n|ˈkɜːri|cà ri|Indian curry smells amazing.|Cà ri Ấn Độ thơm nức.|🍛
 pyramid|n|ˈpɪrəmɪd|kim tự tháp|The pyramid is very old.|Kim tự tháp rất cổ.|🔺
-tower|n|ˈtaʊər|tòa tháp|We took photos of the tower.|Chúng tôi chụp ảnh tòa tháp.|📸
+tower|n|ˈtaʊər|tòa tháp|We took photos of the tower.|Chúng tôi chụp ảnh tòa tháp.|
 kimono|n|kɪˈmoʊnoʊ|áo ki-mô-nô|She wore a kimono in Kyoto.|Cô ấy mặc ki-mô-nô ở Kyoto.|👘
 ao dai|n|ˈaʊ zaɪ|áo dài|The teacher wears a white ao dai.|Cô giáo mặc áo dài trắng.
 `);
@@ -453,7 +453,7 @@ bridge|n|brɪdʒ|cây cầu|A troll lives under the bridge.|Có quỷ lùn sốn
 palace|n|ˈpæləs|cung điện|The palace has a hundred rooms.|Cung điện có một trăm phòng.|🕌
 # Kể chuyện|night
 story|n|ˈstɔːri|câu chuyện|Read me a story, please.|Đọc cho con một câu chuyện đi.|📖
-once upon a time|phr|ˌwʌns əˌpɑːn ə ˈtaɪm|ngày xửa ngày xưa|Once upon a time, there was a little cow.|Ngày xửa ngày xưa có một chú nghé.|🐮
+once upon a time|phr|ˌwʌns əˌpɑːn ə ˈtaɪm|ngày xửa ngày xưa|Once upon a time, there was a little cow.|Ngày xửa ngày xưa có một chú nghé.|
 the end|phr|ði ˈend|hết chuyện|They lived happily. The end.|Họ sống hạnh phúc. Hết chuyện.|🔚
 happily ever after|phr|ˌhæpɪli ˌevər ˈæftər|hạnh phúc mãi mãi|They lived happily ever after.|Họ sống hạnh phúc mãi mãi.|💖
 secret|n|ˈsiːkrət|điều bí mật|Can you keep a secret?|Bạn giữ bí mật được không?|🤫

@@ -64,7 +64,7 @@ tea leaf|n|ˈtiː liːf|lá chè|She picks each tea leaf by hand.|Cô ấy hái 
 herb|n|ɜːrb|rau thơm, thảo mộc|Mint is my favorite herb.|Bạc hà là loại rau thơm tôi thích nhất.
 # Trồng cây|day
 grow|v|ɡroʊ|mọc, trồng|Tomatoes grow fast in summer.|Cà chua mọc nhanh vào mùa hè.|🌱
-water|v|ˈwɔːtər|tưới nước|I water the flowers every day.|Ngày nào tôi cũng tưới hoa.|🚿
+water|v|ˈwɔːtər|tưới nước|I water the flowers every day.|Ngày nào tôi cũng tưới hoa.|💧
 dig|v|dɪɡ|đào|Dig a hole for the tree.|Đào một cái hố để trồng cây.|🕳️
 pick|v|pɪk|hái|Let's pick some apples.|Mình đi hái táo nhé.|🧺
 bloom|v|bluːm|nở hoa|The roses bloom in spring.|Hoa hồng nở vào mùa xuân.
@@ -100,7 +100,7 @@ jeans|n|dʒiːnz|quần bò|My jeans have a hole.|Quần bò của tôi bị th�
 shorts|n|ʃɔːrts|quần đùi|Wear shorts when it's hot.|Trời nóng thì mặc quần đùi.|🩳
 dress|n|dres|váy liền|She bought a blue dress.|Cô ấy mua một cái váy xanh.|👗
 skirt|n|skɜːrt|chân váy|Her skirt is short.|Chân váy của cô ấy ngắn.
-clothes|n|kloʊðz|quần áo|Put your clothes in the closet.|Cất quần áo vào tủ đi con.|🧺
+clothes|n|kloʊðz|quần áo|Put your clothes in the closet.|Cất quần áo vào tủ đi con.|👚
 # Đồ mặc ấm|snow
 coat|n|koʊt|áo khoác dài|Take your coat, it's cold.|Mang áo khoác đi, trời lạnh đấy.|🧥
 jacket|n|ˈdʒækɪt|áo khoác ngắn|He forgot his jacket at school.|Cậu ấy để quên áo khoác ở trường.
@@ -109,7 +109,7 @@ hoodie|n|ˈhʊdi|áo nỉ có mũ|My hoodie is warm and soft.|Áo hoodie của t
 scarf|n|skɑːrf|khăn quàng|Put a scarf around your neck.|Quàng khăn vào cổ đi.|🧣
 gloves|n|ɡlʌvz|găng tay|I lost one of my gloves.|Tôi mất một chiếc găng tay.|🧤
 vest|n|vest|áo gi lê|The worker wears an orange vest.|Chú công nhân mặc áo gi lê cam.|🦺
-raincoat|n|ˈreɪnkoʊt|áo mưa|Wear your raincoat today.|Hôm nay con mặc áo mưa nhé.|☔
+raincoat|n|ˈreɪnkoʊt|áo mưa|Wear your raincoat today.|Hôm nay con mặc áo mưa nhé.|
 # Giày dép|day
 shoes|n|ʃuːz|giày|Take off your shoes, please.|Làm ơn cởi giày ra.|👞
 sneakers|n|ˈsniːkərz|giày thể thao|I run in my new sneakers.|Tôi chạy bằng đôi giày thể thao mới.|👟

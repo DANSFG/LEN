@@ -24,7 +24,7 @@ player|n|ˈpleɪər|cầu thủ, người chơi|That player scored twice.|Cầu 
 coach|n|koʊtʃ|huấn luyện viên|The coach told us to rest.|Huấn luyện viên bảo chúng tôi nghỉ.
 goal|n|ɡoʊl|bàn thắng, khung thành|He scored a goal!|Cậu ấy ghi bàn rồi!|🥅
 score|n|skɔːr|tỉ số|What's the score now?|Tỉ số bây giờ là bao nhiêu?|🔢
-win|v|wɪn|thắng|I hope we win today.|Mong là hôm nay mình thắng.|🏆
+win|v|wɪn|thắng|I hope we win today.|Mong là hôm nay mình thắng.|🎉
 lose|v|luːz|thua|It's okay to lose sometimes.|Thỉnh thoảng thua cũng không sao.|😞
 medal|n|ˈmedl|huy chương|She got a gold medal.|Cô ấy được huy chương vàng.|🏅
 race|n|reɪs|cuộc đua|The race starts at nine.|Cuộc đua bắt đầu lúc chín giờ.|🏁
@@ -85,7 +85,7 @@ whistle|n|ˈwɪsl|cái còi|The coach blew his whistle.|Huấn luyện viên th�
 swimsuit|n|ˈswɪmsuːt|đồ bơi|I forgot my swimsuit.|Tôi quên mang đồ bơi.|🩱
 dice|n|daɪs|xúc xắc|Throw the dice, it's your turn.|Đổ xúc xắc đi, đến lượt bạn.|🎲
 tent|n|tent|cái lều|We slept in a tent.|Chúng tôi ngủ trong lều.|⛺
-trophy|n|ˈtroʊfi|cúp vô địch|The trophy is on the shelf.|Chiếc cúp ở trên kệ.|🥇
+trophy|n|ˈtroʊfi|cúp vô địch|The trophy is on the shelf.|Chiếc cúp ở trên kệ.|🏆
 # Nói về sở thích|sunset
 practice|v|ˈpræktɪs|luyện tập|I practice the piano every day.|Ngày nào tôi cũng tập piano.|🔁
 exercise|v|ˈeksərsaɪz|tập thể dục|Grandpa exercises in the park.|Ông tập thể dục ở công viên.|🏋️
@@ -206,7 +206,7 @@ grandfather|n|ˈɡrænfɑːðər|ông|My grandfather tells great stories.|Ông t
 grandmother|n|ˈɡrænmʌðər|bà|My grandmother makes the best soup.|Bà tôi nấu canh ngon nhất.|👵
 uncle|n|ˈʌŋkl|chú, bác, cậu|My uncle lives in Da Lat.|Chú tôi sống ở Đà Lạt.|🧔
 aunt|n|ænt|cô, dì|My aunt gave me a book.|Dì tặng tôi một cuốn sách.|👩‍🦱
-cousin|n|ˈkʌzn|anh chị em họ|My cousin and I are the same age.|Tôi và em họ bằng tuổi nhau.|🧒
+cousin|n|ˈkʌzn|anh chị em họ|My cousin and I are the same age.|Tôi và em họ bằng tuổi nhau.|
 nephew|n|ˈnefjuː|cháu trai|Her nephew is very funny.|Cháu trai cô ấy rất buồn cười.
 niece|n|niːs|cháu gái|I bought a doll for my niece.|Tôi mua búp bê cho cháu gái.
 twins|n|twɪnz|cặp sinh đôi|The twins wear the same shirt.|Hai bé sinh đôi mặc áo giống nhau.|👯
@@ -216,19 +216,19 @@ friend|n|frend|bạn|She is my best friend.|Cô ấy là bạn thân nhất củ
 classmate|n|ˈklæsmeɪt|bạn cùng lớp|My classmate sits next to me.|Bạn cùng lớp ngồi cạnh tôi.|🎒
 neighbor|n|ˈneɪbər|hàng xóm|Our neighbor has three dogs.|Hàng xóm nhà tôi có ba con chó.|🏘️
 teammate|n|ˈtiːmmeɪt|đồng đội|Pass the ball to your teammate.|Chuyền bóng cho đồng đội đi.|⚽
-guest|n|ɡest|khách|We have a guest for dinner.|Tối nay nhà có khách ăn cơm.|🍽️
-stranger|n|ˈstreɪndʒər|người lạ|Don't go with a stranger.|Đừng đi theo người lạ.|🕵️
+guest|n|ɡest|khách|We have a guest for dinner.|Tối nay nhà có khách ăn cơm.|
+stranger|n|ˈstreɪndʒər|người lạ|Don't go with a stranger.|Đừng đi theo người lạ.|👤
 roommate|n|ˈruːmmeɪt|bạn cùng phòng|My roommate cooks very well.|Bạn cùng phòng tôi nấu ăn ngon.|🛏️
 group|n|ɡruːp|nhóm|Work in a group of three.|Làm theo nhóm ba người.|👥
 # Người ở mọi lứa tuổi|beach
 man|n|mæn|đàn ông|The man with a hat is my dad.|Người đàn ông đội mũ là bố tôi.|👨‍🦰
-woman|n|ˈwʊmən|phụ nữ|That woman is a doctor.|Người phụ nữ kia là bác sĩ.|👩‍⚕️
-boy|n|bɔɪ|cậu bé|The boy is flying a kite.|Cậu bé đang thả diều.|🪁
-girl|n|ɡɜːrl|cô bé|The girl has a red bag.|Cô bé có cái túi đỏ.|👜
-child|n|tʃaɪld|đứa trẻ|Every child likes to play.|Đứa trẻ nào cũng thích chơi.|🛝
-teenager|n|ˈtiːneɪdʒər|thanh thiếu niên|The teenager is always on his phone.|Cậu thiếu niên lúc nào cũng cầm điện thoại.|📱
+woman|n|ˈwʊmən|phụ nữ|That woman is a doctor.|Người phụ nữ kia là bác sĩ.|👩‍🦰
+boy|n|bɔɪ|cậu bé|The boy is flying a kite.|Cậu bé đang thả diều.|👦🏻
+girl|n|ɡɜːrl|cô bé|The girl has a red bag.|Cô bé có cái túi đỏ.|👧🏻
+child|n|tʃaɪld|đứa trẻ|Every child likes to play.|Đứa trẻ nào cũng thích chơi.|🧒
+teenager|n|ˈtiːneɪdʒər|thanh thiếu niên|The teenager is always on his phone.|Cậu thiếu niên lúc nào cũng cầm điện thoại.|
 adult|n|ˈædʌlt|người lớn|Ask an adult to help you.|Nhờ người lớn giúp nhé.|🧑
-people|n|ˈpiːpl|mọi người, con người|Many people live in this city.|Nhiều người sống ở thành phố này.|🌆
+people|n|ˈpiːpl|mọi người, con người|Many people live in this city.|Nhiều người sống ở thành phố này.|
 # Tình yêu và hôn nhân|sunset
 husband|n|ˈhʌzbənd|chồng|Her husband makes breakfast.|Chồng cô ấy làm bữa sáng.|🤵
 wife|n|waɪf|vợ|His wife is a nurse.|Vợ anh ấy là y tá.|👰
@@ -236,7 +236,7 @@ couple|n|ˈkʌpl|cặp đôi|The couple walks in the park.|Cặp đôi đi dạo
 love|n|lʌv|tình yêu|They are full of love for the baby.|Họ tràn đầy yêu thương với em bé.|❤️
 marry|v|ˈmæri|kết hôn|They will marry in spring.|Mùa xuân họ sẽ cưới.|💍
 wedding|n|ˈwedɪŋ|đám cưới|The wedding was at the beach.|Đám cưới tổ chức ở bãi biển.|💒
-single|adj|ˈsɪŋɡl|độc thân|My uncle is still single.|Chú tôi vẫn độc thân.|🕺
+single|adj|ˈsɪŋɡl|độc thân|My uncle is still single.|Chú tôi vẫn độc thân.|
 divorced|adj|dɪˈvɔːrst|đã ly hôn|Her parents are divorced.|Bố mẹ cô ấy đã ly hôn.|💔
 # Giao tiếp|room
 name|n|neɪm|tên|My name is Linh.|Tên tôi là Linh.|📛
@@ -254,7 +254,7 @@ support|v|səˈpɔːrt|ủng hộ|My family always supports me.|Gia đình luôn
 respect|v|rɪˈspekt|tôn trọng|Respect other people's time.|Hãy tôn trọng thời gian của người khác.|🙇
 argue|v|ˈɑːrɡjuː|cãi nhau|My brothers argue about games.|Hai anh tôi cãi nhau vì trò chơi.|🗯️
 fight|v|faɪt|đánh nhau|Don't fight with your sister.|Đừng đánh nhau với em.|🥊
-make friends|v|ˌmeɪk ˈfrendz|kết bạn|It's easy to make friends here.|Ở đây dễ kết bạn lắm.|🧸
+make friends|v|ˌmeɪk ˈfrendz|kết bạn|It's easy to make friends here.|Ở đây dễ kết bạn lắm.|
 bully|v|ˈbʊli|bắt nạt|Never bully other kids.|Đừng bao giờ bắt nạt bạn khác.|🚫
 # Trong xã hội|space
 society|n|səˈsaɪəti|xã hội|Teachers are important to society.|Giáo viên rất quan trọng với xã hội.
@@ -263,7 +263,7 @@ community|n|kəˈmjuːnəti|cộng đồng|Our community cleans the park.|Cộng
 language|n|ˈlæŋɡwɪdʒ|ngôn ngữ|She speaks three languages.|Cô ấy nói được ba ngôn ngữ.|🗣️
 religion|n|rɪˈlɪdʒən|tôn giáo|Every religion teaches kindness.|Tôn giáo nào cũng dạy lòng tốt.|🛐
 government|n|ˈɡʌvərnmənt|chính phủ|The government built a new school.|Chính phủ xây một ngôi trường mới.|🏛️
-rule|n|ruːl|quy định|No running is a school rule.|Không chạy nhảy là nội quy của trường.|📏
+rule|n|ruːl|quy định|No running is a school rule.|Không chạy nhảy là nội quy của trường.|
 news|n|nuːz|tin tức|Dad watches the news at seven.|Bảy giờ bố xem tin tức.|📰
 # Giá trị chung|sunset
 freedom|n|ˈfriːdəm|tự do|The bird got its freedom.|Con chim được tự do.|🕊️

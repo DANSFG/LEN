@@ -205,7 +205,7 @@ oyster|n|ˈɔɪstər|con hàu|Some oysters have pearls inside.|Một số con h�
 seahorse|n|ˈsiːhɔːrs|cá ngựa|The seahorse is tiny.|Con cá ngựa bé xíu.
 stingray|n|ˈstɪŋreɪ|cá đuối|A stingray hides under the sand.|Cá đuối trốn dưới cát.
 eel|n|iːl|con lươn, cá chình|The eel slipped out of his hands.|Con lươn tuột khỏi tay anh ấy.
-salmon|n|ˈsæmən|cá hồi|We had salmon for dinner.|Bữa tối chúng tôi ăn cá hồi.|🍣
+salmon|n|ˈsæmən|cá hồi|We had salmon for dinner.|Bữa tối chúng tôi ăn cá hồi.|
 tuna|n|ˈtuːnə|cá ngừ|I made a tuna sandwich.|Tôi làm bánh mì kẹp cá ngừ.
 # Các loài chim|forest
 owl|n|aʊl|con cú|Owls hunt for food at night.|Cú đi săn mồi vào ban đêm.|🦉

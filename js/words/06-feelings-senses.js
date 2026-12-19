@@ -359,7 +359,7 @@ clear|adj|klɪr|trong, rõ|The water is clear.|Nước trong veo.|🫧
 blurry|adj|ˈblɜːri|mờ nhòe|The photo is blurry.|Tấm ảnh bị mờ.|👓
 shiny|adj|ˈʃaɪni|lấp lánh|I found a shiny coin.|Tôi nhặt được đồng xu lấp lánh.|✨
 pretty|adj|ˈprɪti|xinh|What a pretty dress!|Váy xinh quá!|👗
-ugly|adj|ˈʌɡli|xấu xí|The ugly duckling became a swan.|Vịt con xấu xí hóa thiên nga.|🦢
+ugly|adj|ˈʌɡli|xấu xí|The ugly duckling became a swan.|Vịt con xấu xí hóa thiên nga.|👹
 watch|v|wɑːtʃ|xem, theo dõi|We watch a movie tonight.|Tối nay chúng tôi xem phim.|📺
 # Cảm giác cơ thể|sunset
 pain|n|peɪn|cơn đau|I have a pain in my back.|Tôi bị đau lưng.|🤕

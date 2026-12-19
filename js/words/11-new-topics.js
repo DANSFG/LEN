@@ -31,7 +31,7 @@ horn|n|hɔːrn|sừng|Look at its long horns!|Nhìn cặp sừng dài của nó 
 claw|n|klɔː|móng vuốt|The dinosaur has sharp claws.|Khủng long có móng vuốt sắc.|🐾
 tail|n|teɪl|đuôi|Its tail is very long.|Đuôi của nó rất dài.|
 tooth|n|tuːθ|răng|Look at this big tooth!|Nhìn cái răng to này!|🦷
-spike|n|spaɪk|gai nhọn|It has spikes on its tail.|Đuôi nó có gai nhọn.|🌵
+spike|n|spaɪk|gai nhọn|It has spikes on its tail.|Đuôi nó có gai nhọn.|
 neck|n|nek|cổ|This dinosaur has a long neck.|Con khủng long này có cổ dài.|🦒
 wing|n|wɪŋ|cánh|The pterodactyl has big wings.|Thằn lằn bay có đôi cánh to.|🪽
 scaly|adj|ˈskeɪli|có vảy|Its skin is scaly.|Da nó có vảy.|🐊
@@ -45,7 +45,7 @@ egg|n|eɡ|quả trứng|There are five eggs in the nest.|Trong tổ có năm qu�
 hatch|v|hætʃ|nở ra|The baby dinosaur hatches from the egg.|Khủng long con nở ra từ quả trứng.|🐣
 swamp|n|swɑːmp|đầm lầy|Some dinosaurs lived near swamps.|Vài loài khủng long sống gần đầm lầy.|🐸
 # Khủng long làm gì|forest
-roar|v|rɔːr|gầm|The T. rex roars loudly.|Khủng long bạo chúa gầm thật to.|🗣️
+roar|v|rɔːr|gầm|The T. rex roars loudly.|Khủng long bạo chúa gầm thật to.|🦁
 stomp|v|stɑːmp|dậm chân thình thịch|The dinosaur stomps through the forest.|Khủng long dậm chân thình thịch qua khu rừng.|👣
 chase|v|tʃeɪs|đuổi theo|The raptor chases a lizard.|Khủng long săn mồi đuổi theo con thằn lằn.|🦎
 bite|v|baɪt|cắn|It can bite very hard.|Nó có thể cắn rất mạnh.|😬
@@ -64,7 +64,7 @@ brush|v|brʌʃ|quét nhẹ|Brush the sand off slowly.|Quét nhẹ cát đi thậ
 scientist|n|ˈsaɪəntɪst|nhà khoa học|The scientist studies dinosaurs.|Nhà khoa học nghiên cứu khủng long.|🧑‍🔬
 # Bảo tàng khủng long|room
 museum|n|mjuˈziːəm|bảo tàng|We visit the dinosaur museum.|Chúng mình đi bảo tàng khủng long.|🏛️
-model|n|ˈmɑːdl|mô hình|This dinosaur model can move.|Mô hình khủng long này cử động được.|🧩
+model|n|ˈmɑːdl|mô hình|This dinosaur model can move.|Mô hình khủng long này cử động được.|
 guide|n|ɡaɪd|hướng dẫn viên|The guide tells us about dinosaurs.|Hướng dẫn viên kể cho chúng mình về khủng long.|🧑‍🏫
 sign|n|saɪn|biển chỉ dẫn|Read the sign, please.|Con đọc biển chỉ dẫn nhé.|🪧
 glass case|n|ˌɡlæs ˈkeɪs|tủ kính|The eggs are in a glass case.|Những quả trứng nằm trong tủ kính.|
@@ -116,7 +116,7 @@ nature|n|ˈneɪtʃər|thiên nhiên|I love nature.|Con yêu thiên nhiên.|🍃
 environment|n|ɪnˈvaɪrənmənt|môi trường|Keep the environment clean.|Hãy giữ môi trường sạch sẽ.|🌳
 air|n|er|không khí|Fresh air is good for us.|Không khí trong lành tốt cho chúng mình.|🌬️
 clean water|n|ˌkliːn ˈwɔːtər|nước sạch|We need clean water.|Chúng mình cần nước sạch.|🚰
-habitat|n|ˈhæbɪtæt|nơi sống của muôn loài|The forest is a habitat for animals.|Khu rừng là nơi sống của các con vật.|🦉
+habitat|n|ˈhæbɪtæt|nơi sống của muôn loài|The forest is a habitat for animals.|Khu rừng là nơi sống của các con vật.|
 sunlight|n|ˈsʌnlaɪt|ánh nắng|Plants need sunlight.|Cây cần ánh nắng.|☀️
 green|adj|ɡriːn|xanh, thân thiện với thiên nhiên|Let's make our city green.|Mình cùng làm thành phố xanh hơn.|🟢
 # Rác ở đâu ra|sunset
@@ -127,7 +127,7 @@ can|n|kæn|cái lon|This can is empty.|Cái lon này rỗng.|🥫
 wrapper|n|ˈræpər|vỏ kẹo, vỏ bánh|Where is the candy wrapper?|Vỏ kẹo đâu rồi?|🍬
 straw|n|strɔː|ống hút|I don't need a straw.|Con không cần ống hút.|🥤
 plastic bag|n|ˌplæstɪk ˈbæɡ|túi ni lông|Plastic bags hurt sea animals.|Túi ni lông làm hại động vật biển.|🛍️
-food waste|n|ˈfuːd weɪst|thức ăn thừa|We make compost from food waste.|Mình ủ phân từ thức ăn thừa.|🍌
+food waste|n|ˈfuːd weɪst|thức ăn thừa|We make compost from food waste.|Mình ủ phân từ thức ăn thừa.|
 # Phân loại rác|room
 bin|n|bɪn|thùng rác|Put it in the bin, please.|Con bỏ vào thùng rác nhé.|
 recycling bin|n|riːˈsaɪklɪŋ bɪn|thùng rác tái chế|Bottles go in the recycling bin.|Chai lọ bỏ vào thùng tái chế.|
@@ -234,7 +234,7 @@ field|n|fiːld|cánh đồng|The field is full of corn.|Cánh đồng đầy ng�
 tractor|n|ˈtræktər|máy kéo|The farmer drives a tractor.|Bác nông dân lái máy kéo.|🚜
 wheelbarrow|n|ˈwiːlbæroʊ|xe cút kít|Push the wheelbarrow.|Đẩy xe cút kít nào.|
 bucket|n|ˈbʌkɪt|cái xô|Fill the bucket with water.|Đổ đầy nước vào xô.|🪣
-hay|n|heɪ|cỏ khô|Horses eat hay.|Ngựa ăn cỏ khô.|🌾
+hay|n|heɪ|cỏ khô|Horses eat hay.|Ngựa ăn cỏ khô.|
 scarecrow|n|ˈskerkroʊ|bù nhìn|The scarecrow keeps birds away.|Bù nhìn đuổi chim đi.|
 pitchfork|n|ˈpɪtʃfɔːrk|cái chĩa|He lifts the hay with a pitchfork.|Bác ấy xúc cỏ khô bằng cái chĩa.|🔱
 hoe|n|hoʊ|cái cuốc|Grandma uses a hoe in the garden.|Bà dùng cuốc làm vườn.|
@@ -249,13 +249,13 @@ harvest|v|ˈhɑːrvɪst|thu hoạch|We harvest rice in autumn.|Chúng mình gặ
 ride|v|raɪd|cưỡi|Can I ride the pony?|Con cưỡi ngựa nhỏ được không?|🏇
 wake up early|phr|ˌweɪk ʌp ˈɜːrli|dậy sớm|Farmers wake up early.|Nông dân dậy sớm.|⏰
 # Ruộng vườn|day
-rice field|n|ˈraɪs fiːld|ruộng lúa|The rice field is green.|Ruộng lúa xanh mướt.|🍚
+rice field|n|ˈraɪs fiːld|ruộng lúa|The rice field is green.|Ruộng lúa xanh mướt.|🌾
 vegetable patch|n|ˈvedʒtəbl pætʃ|luống rau|We grow carrots in the vegetable patch.|Chúng mình trồng cà rốt trong luống rau.|🥕
 orchard|n|ˈɔːrtʃərd|vườn cây ăn quả|There are many apples in the orchard.|Vườn cây có rất nhiều táo.|🍎
 pumpkin|n|ˈpʌmpkɪn|quả bí ngô|This pumpkin is huge!|Quả bí ngô này to quá!|🎃
 corn|n|kɔːrn|ngô|The corn is tall.|Cây ngô cao.|🌽
 sunflower|n|ˈsʌnflaʊər|hoa hướng dương|The sunflower follows the sun.|Hoa hướng dương hướng theo mặt trời.|🌻
-mud|n|mʌd|bùn|The pig plays in the mud.|Con lợn nghịch bùn.|🟫
+mud|n|mʌd|bùn|The pig plays in the mud.|Con lợn nghịch bùn.|
 seed|n|siːd|hạt giống|Put the seed in the soil.|Đặt hạt giống xuống đất.|🌰
 # Tiếng kêu con vật|sunset
 moo|v|muː|kêu ò ò (bò)|The cow goes moo.|Con bò kêu ò ò.|
@@ -316,9 +316,9 @@ haunted house|n|ˌhɔːntɪd ˈhaʊs|nhà ma|The haunted house is scary.|Nhà ma
 ride|n|raɪd|trò chơi cảm giác|Which ride do you like?|Bạn thích trò nào?|🎟️
 # Chơi gì nào|day
 trampoline|n|ˈtræmpəliːn|đệm nhún|I jump on the trampoline.|Con nhảy trên đệm nhún.|🤸
-ball pit|n|ˈbɔːl pɪt|hồ bóng|The ball pit has many colors.|Hồ bóng có nhiều màu.|🔴
+ball pit|n|ˈbɔːl pɪt|hồ bóng|The ball pit has many colors.|Hồ bóng có nhiều màu.|
 bouncy castle|n|ˌbaʊnsi ˈkæsl|lâu đài hơi|Let's jump in the bouncy castle!|Mình nhảy trong lâu đài hơi nhé!|🏰
-maze|n|meɪz|mê cung|Can you find the way out of the maze?|Bạn tìm được lối ra khỏi mê cung không?|🧩
+maze|n|meɪz|mê cung|Can you find the way out of the maze?|Bạn tìm được lối ra khỏi mê cung không?|
 tunnel|n|ˈtʌnl|đường hầm|Crawl through the tunnel.|Bò qua đường hầm.|🕳️
 splash pad|n|ˈsplæʃ pæd|sân phun nước|Kids play at the splash pad.|Các bạn nhỏ chơi ở sân phun nước.|💧
 zip line|n|ˈzɪp laɪn|đu dây|The zip line goes so fast!|Đu dây đi nhanh quá!|
