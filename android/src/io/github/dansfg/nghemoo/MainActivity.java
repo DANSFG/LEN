@@ -12,6 +12,7 @@ import android.speech.tts.UtteranceProgressListener;
 import android.speech.tts.Voice;
 import android.view.View;
 import android.view.WindowInsets;
+import android.window.OnBackInvokedDispatcher;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -72,6 +73,11 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (saved != null) web.restoreState(saved); else web.loadUrl(HOME);
 
         tts = new TextToSpeech(this, this);
+
+        // Android 13 trở lên (bắt buộc từ Android 16): nhận nút Quay lại qua OnBackInvokedCallback.
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
+        }
     }
 
     @Override
@@ -141,9 +147,14 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         }
     }
 
+    /** Nút/cử chỉ Quay lại: lùi về màn hình trước trong app, hết lịch sử thì đóng app. */
+    private void goBack() {
+        if (web.canGoBack()) web.goBack(); else finish();
+    }
+
     @Override
-    public void onBackPressed() {
-        if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+    public void onBackPressed() { // Android 12 trở xuống
+        goBack();
     }
 
     @Override
