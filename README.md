@@ -43,3 +43,5 @@ Kết quả ở `android/build/`: `HocAnhVan.apk` để cài thẳng vào máy, 
 - `js/talk.js`, `js/talk2.js`: phần Mẫu câu giao tiếp và 32 trò luyện câu; `js/talk-<chủ đề>.js`: mẫu câu của từng chủ đề
 - `js/lessons.js`: xếp bài cho từng chặng
 - `js/screens.js`: các màn hình
+
+**Trang Google Play:** nội dung chữ (tên, mô tả, câu trả lời phần Nội dung ứng dụng) ở `store/listing.md`; chính sách quyền riêng tư ở `privacy.html`. Biểu tượng 512 px, ảnh nổi bật và ảnh chụp màn hình tạo bằng `node store/make.js` (cần Edge hoặc Chrome), kết quả ở `store/out/`.

@@ -53,4 +53,6 @@ write(path.join(R, 'drawable-v26', 'ic_launcher.xml'), `<?xml version="1.0" enco
 // Bản xem thử: khung tròn giống máy Android cắt biểu tượng thích ứng (vùng nhìn thấy 72/108).
 const sPath = x => (x.s ? `<path d="${x.d}" fill="none" stroke="${x.s}" stroke-width="${x.w}" stroke-linecap="round" stroke-linejoin="round"` : `<path d="${x.d}" fill="${x.f}"`) + (x.rot ? ` transform="rotate(${x.rot.join(' ')})"` : '') + '/>';
 write(path.join(__dirname, 'build', 'icon-preview.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="288" height="288"><clipPath id="c"><circle cx="54" cy="54" r="36"/></clipPath><g clip-path="url(#c)"><rect width="108" height="108" fill="${BG}"/><circle cx="54" cy="56" r="30" fill="${SUN}"/><g transform="translate(${TX} ${TY}) scale(${SCALE})">${SHAPES.map(sPath).join('')}</g></g></svg>`);
+// Biểu tượng cho trang Google Play: hình vuông kín nền (Play tự bo góc), dùng để chụp ra PNG 512 × 512.
+write(path.join(__dirname, '..', 'store', 'icon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 80 80" width="512" height="512"><rect x="14" y="14" width="80" height="80" fill="${BG}"/><circle cx="54" cy="56" r="30" fill="${SUN}"/><g transform="translate(${TX} ${TY}) scale(${SCALE})">${SHAPES.map(sPath).join('')}</g></svg>`);
 console.log('Đã vẽ biểu tượng');

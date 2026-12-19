@@ -1,2 +1,4 @@
 android/build/
 *.jks
+store/out/
+_shot.html
