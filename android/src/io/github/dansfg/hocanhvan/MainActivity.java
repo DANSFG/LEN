@@ -1,4 +1,4 @@
-package io.github.dansfg.nghemoo;
+package io.github.dansfg.hocanhvan;
 
 import android.app.Activity;
 import android.content.Intent;

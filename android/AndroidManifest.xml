@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="io.github.dansfg.nghemoo">
+    package="io.github.dansfg.hocanhvan">
 
     <!-- Android 11 trở lên: phải khai báo thì app mới thấy bộ đọc giọng nói (TTS) của máy. -->
     <queries>
