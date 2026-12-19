@@ -915,3 +915,36 @@ body:not(.bare) #app{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 
 /* Mẫu câu: hai cột trên điện thoại */
 @media(max-width:560px){.tlist{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tpad{padding:12px 8px 10px}.tpad b{font-size:17px}.leaf3 .pic{width:30px;height:30px}}
+
+/* ---------- Tươi sáng, dễ thương hơn cho bé ---------- */
+/* Hai cách học ngay dưới Moo: từ vựng và mẫu câu */
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px max(5vw,16px) 4px;background:var(--river)}
+.way{display:flex;align-items:center;gap:12px;min-height:88px;padding:12px 14px;border-radius:26px;text-align:left;color:#24303a;box-shadow:0 6px 0 #00000026;transition:transform .15s}
+.way.w1{background:#fff0bf}.way.w2{background:#ffe1ea}
+.way>.pic{width:56px;height:56px;flex:none;padding:6px;border-radius:20px;background:#ffffffb3}
+.way span{flex:1;display:grid;gap:2px}
+.way b{font:800 22px/1.1 "Baloo 2",sans-serif}
+.way small{font-size:14px;line-height:1.3;color:#4b4a3a}
+.way>.icon{flex:none;width:26px;height:26px}
+.way:hover{transform:translateY(-3px)}.way:active{transform:translateY(2px)}
+@media(max-width:620px){.ways{grid-template-columns:1fr;gap:10px;padding-top:14px}.way{min-height:74px}.way>.pic{width:48px;height:48px}.way b{font-size:20px}}
+
+/* Ô hình: mỗi hình ngồi trên một vòng tròn màu kẹo */
+:is(.opts button,.plate .food,.net .spot,.stickers>button,.book .hearw,.wires .end):nth-child(5n+1){--blob:light-dark(#ffe1ea,#5b3a52)}
+:is(.opts button,.plate .food,.net .spot,.stickers>button,.book .hearw,.wires .end):nth-child(5n+2){--blob:light-dark(#dcf1ff,#2f4f72)}
+:is(.opts button,.plate .food,.net .spot,.stickers>button,.book .hearw,.wires .end):nth-child(5n+3){--blob:light-dark(#fff0bf,#5e5230)}
+:is(.opts button,.plate .food,.net .spot,.stickers>button,.book .hearw,.wires .end):nth-child(5n+4){--blob:light-dark(#e2f6d5,#2f5a3c)}
+:is(.opts button,.plate .food,.net .spot,.stickers>button,.book .hearw,.wires .end):nth-child(5n){--blob:light-dark(#efe4ff,#47396b)}
+:is(.opts button,.plate .food,.net .spot,.stickers>button,.book .hearw,.wires .end) .pic{background:radial-gradient(closest-side,var(--blob,#0000) 0 90%,#0000 100%);border-radius:50%}
+.result>.pic{padding:5%;border-radius:50%;background:radial-gradient(closest-side,light-dark(#fff0bf,#2c5a66) 0 90%,#0000 100%)}
+
+/* Giao diện ban ngày, ban đêm */
+.themepick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.themepick button{display:grid;justify-items:center;gap:4px;min-height:84px;padding:10px 6px;border-radius:20px;background:var(--paper);box-shadow:0 4px 0 var(--line)}
+.themepick .pic{width:34px;height:34px}
+.themepick [aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--tealS)}
+
+/* Sao và tim bay ra khi trả lời đúng */
+.yay{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.yay i{position:absolute;width:26px;height:26px;background:var(--c);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.yay i.h{clip-path:path("M13 23C5 17 0 13 0 8A6.5 6.5 0 0 1 13 4A6.5 6.5 0 0 1 26 8C26 13 21 17 13 23Z")}

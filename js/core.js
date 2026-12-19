@@ -99,8 +99,38 @@ function beep(notes) {
     });
   } catch (_) {}
 }
-const ding = () => beep([[660, 0, .16], [880, .09, .22]]);
+const ding = () => { beep([[660, 0, .16], [880, .09, .22]]); cheer(); };
 const buzz = () => beep([[240, 0, .16], [200, .1, .2]]);
 const fanfare = () => beep([[523, 0, .2], [659, .13, .2], [784, .26, .2], [1047, .39, .45]]);
+
+/* ---------- Giao diện ban ngày hoặc ban đêm ---------- */
+// Mặc định ban ngày cho tươi sáng. Ba mẹ đổi trong Góc ba mẹ.
+const THEMES = [['light', 'Ban ngày', 'e:☀️'], ['dark', 'Ban đêm', 'e:🌙'], ['auto', 'Theo máy', 'e:📱']];
+const applyTheme = () => { const t = S.theme || 'light'; if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t; };
+applyTheme();
+
+/* ---------- Sao và tim bay ra khi bé trả lời đúng ---------- */
+let tapAt = null;
+addEventListener('pointerdown', ev => { tapAt = [ev.clientX, ev.clientY, performance.now()]; }, true);
+const SPARK = ['#ffcb3d', '#ff7aa8', '#4cc3ff', '#8cc544', '#b38cff'];
+function burst(x, y, n = 10, far = 90) {
+  if (calm || !document.body.animate) return;
+  const box = document.createElement('div'); box.className = 'yay'; box.setAttribute('aria-hidden', 'true'); document.body.append(box);
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'), a = i / n * 2 * Math.PI + Math.random() * .5, d = far * (.55 + Math.random() * .6);
+    if (i % 3 === 0) s.className = 'h';
+    s.style.cssText = `left:${x}px;top:${y}px;--c:${SPARK[i % SPARK.length]}`; box.append(s);
+    s.animate([{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d}px)) scale(${.7 + Math.random() * .7}) rotate(${(Math.random() - .5) * 200}deg)`, opacity: 0 }], { duration: 650 + Math.random() * 350, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+  }
+  setTimeout(() => box.remove(), 1100);
+}
+// Bắn sao ở chỗ bé vừa chạm; dùng bàn phím thì bắn ở nút đang chọn.
+function cheer() {
+  let x = innerWidth / 2, y = innerHeight / 2; const el = document.activeElement;
+  if (tapAt && performance.now() - tapAt[2] < 1500) [x, y] = tapAt;
+  else if (el && el !== document.body && el !== app) { const r = el.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+  burst(x, y);
+}
+const confetti = () => { for (let k = 0; k < 5; k++) setTimeout(() => burst(innerWidth * (.15 + .7 * Math.random()), innerHeight * (.15 + .35 * Math.random()), 14, 140), k * 170); };
 
 const shake = el => { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };

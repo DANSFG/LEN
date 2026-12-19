@@ -25,8 +25,13 @@ function home() {
         <div class="bubble"><p><b lang="en">Hello! I am Moo.</b> ${n ? (fresh ? 'Cùng học tiếng Anh với mình nhé!' : `Bé đã có ${total()} sao. Mình học tiếp nào!`) : 'Bé đã làm hết các bài. Giỏi quá!'}</p>
         ${n ? `<a class="btn" href="${n.href}">${fresh ? 'Bắt đầu' : `Bài ${n.no}: ${n.act.vi}`}${icon('next')}</a>` : '<a class="btn" href="#album">Xem hình dán</a>'}</div></div>
     </section>
-    <section class="river" aria-label="Chọn chủ đề">${GROUPS.map(g => `<h2>${g.vi}<small>${g.note}</small></h2>${TOPICS.filter(t => t.group === g.id).map(t => `<a class="pad" href="#${t.id}"><span class="leaf">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><span class="count">${topicDone(t)}/${LESSONS} bài</span>${bar(topicDone(t), LESSONS)}</a>`).join('')}`).join('')}
+    <section class="ways" aria-label="Chọn cách học">
+      <button class="way w1" id="toTopics">${pic('e:🎒')}<span><b>Học từ vựng</b><small>${TOPICS.length} chủ đề, hơn ${(Math.floor(ALL.length / 100) * 100).toLocaleString('vi-VN')} từ</small></span>${icon('next')}</button>
+      <a class="way w2" href="#talk">${pic('e:💬')}<span><b>Học mẫu câu</b><small>${talkTopics().length} chủ đề, nói thành câu, 8 trò luyện câu</small></span>${icon('next')}</a>
+    </section>
+    <section class="river" id="topics" aria-label="Chọn chủ đề">${GROUPS.map(g => `<h2>${g.vi}<small>${g.note}</small></h2>${TOPICS.filter(t => t.group === g.id).map(t => `<a class="pad" href="#${t.id}"><span class="leaf">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><span class="count">${topicDone(t)}/${LESSONS} bài</span>${bar(topicDone(t), LESSONS)}</a>`).join('')}`).join('')}
       <p class="warn">Máy này chưa có giọng đọc tiếng Anh nên app sẽ hiện chữ thay cho tiếng. Ba mẹ có thể thêm giọng đọc trong phần cài đặt ngôn ngữ của máy.</p></section>`;
+  $('#toTopics').onclick = () => $('#topics').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   $('#moo').onclick = () => { $('#moo').innerHTML = pic('moo:happy'); say('Hello! I am Moo.'); later(() => { $('#moo').innerHTML = pic('moo'); }, 1800); };
 }
 
@@ -71,14 +76,14 @@ function play(t, u, act) {
         <h2>${cup ? 'Bé nhận cúp!' : stars === 3 ? 'Xuất sắc!' : stars === 2 ? 'Giỏi lắm!' : 'Cố lên nhé!'}</h2><p>${cup ? `Bé đã làm xong cả ${PER_UNIT} bài của chặng ${L.unit.vi}.` : msg}</p>
         <div class="row"><button class="btn plain" id="again">${icon('again')}Làm lại</button><a class="btn" href="${href}">${label}${icon('next')}</a></div></div>`;
       $('#again').onclick = () => { cleanup(); play(t, u, act); };
-      announce(`${stars} sao. ${msg}`);
+      announce(`${stars} sao. ${msg}`); if (stars === 3) later(confetti, 250);
       later(() => say(stars === 3 ? 'Excellent!' : stars === 2 ? 'Good job!' : 'Nice try!'), 600);
     }
   };
   const again = (stars, msg) => {
     stage.className = 'stage';
     stage.innerHTML = `${scene(L.bg, [], 'bg')}<div class="result">${pic('moo:happy')}<div class="won" role="img" aria-label="${stars} trên 3 sao">${[1, 2, 3].map(q => starIcon(q <= stars)).join('')}</div><h2>${stars === 3 ? 'Xuất sắc!' : stars === 2 ? 'Giỏi lắm!' : 'Cố lên nhé!'}</h2><p>${msg}</p><div class="row"><a class="btn plain" href="#${base}">Trò khác</a><button class="btn" id="again">${icon('again')}Ván mới</button></div></div>`;
-    $('#again').onclick = () => { cleanup(); play(t, null, act); }; announce(`${stars} sao. ${msg}`);
+    $('#again').onclick = () => { cleanup(); play(t, null, act); }; announce(`${stars} sao. ${msg}`); if (stars === 3) later(confetti, 250);
   };
   if (!L.how) return PLAY[act.id](L, stage, hud);
   stage.innerHTML = `${scene(L.bg, [], 'bg')}<div class="result intro">${pic(act.art)}<h2>${act.vi}</h2><p>${L.how}</p>${L.note ? `<p class="kind">${L.note}</p>` : ''}<button class="btn" id="start">${free ? 'Bắt đầu chơi' : `Chơi bài ${no}`}${icon('next')}</button></div>`;
@@ -165,11 +170,14 @@ function parents() {
     <div class="agepick">${AGES.map(x => `<button data-age="${x.id}" aria-pressed="${x.id === S.age}"><b>${x.vi}</b><span>${x.note}</span></button>`).join('')}</div><p>Đổi tuổi không làm mất sao và hình dán đã có.</p>
     <h2>Từ bé hay nhầm</h2>
     ${hard.length ? `<ul class="hard">${hard.map(([w, vi]) => { const s = stat(w), q = Math.round(s.ok / (s.ok + s.no) * 100); return `<li>${picOf(ROWS.get(w))}<span><b lang="en">${w}</b> ${vi}</span><i><u style="width:${q}%"></u></i><span class="num">đúng ${s.ok}, sai ${s.no}</span></li>`; }).join('')}</ul>` : `<p>${seen.length ? 'Bé chưa nhầm từ nào.' : 'Chưa có dữ liệu. Danh sách sẽ hiện ra sau khi bé chơi trò chơi đầu tiên.'}</p>`}
+    <h2>Giao diện</h2>
+    <div class="themepick">${THEMES.map(([id, vi, art]) => `<button data-theme="${id}" aria-pressed="${(S.theme || 'light') === id}">${pic(art)}<b>${vi}</b></button>`).join('')}</div>
     <h2>Tốc độ đọc</h2>
     <div class="speed"><label for="rate">Chậm</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="${S.rate}" aria-label="Tốc độ đọc"><span>Nhanh</span><button class="btn teal" id="try">${icon('sound')}Nghe thử</button></div>
     <h2>Xóa kết quả</h2><p>Sao, hình dán và thống kê được lưu trong trình duyệt của máy này.</p>
     <div class="row" id="wipe"><button class="btn plain" id="ask">Xóa và học lại từ đầu</button></div>`;
   $$('.agepick button').forEach(b => b.onclick = () => { const y = scrollY; setAge(b.dataset.age); parents(); scrollTo(0, y); $(`[data-age=${S.age}]`).focus({ preventScroll: true }); });
+  $$('.themepick button').forEach(b => b.onclick = () => { const y = scrollY; S.theme = b.dataset.theme; save(); applyTheme(); parents(); scrollTo(0, y); });
   $('#rate').oninput = ev => { S.rate = +ev.target.value; save(); };
   $('#try').onclick = () => say('The cat is in the tree.');
   $('#ask').onclick = () => {
