@@ -43,12 +43,16 @@ function addTalk(id, text) {
 }
 
 /* ---------- Màn hình ---------- */
-function talkHome() {
+// Số trò luyện câu đã có sao, và tổng số trò luyện câu.
+const talkDone = () => Object.values(S.talk || {}).filter(Boolean).length;
+const talkAll = () => talkTopics().reduce((n, t) => n + (TALK[t.id] ? TGAMES.filter(g => canTalk(TALK[t.id], g)).length : 0), 0);
+function talkHome(f) {
   app.className = 'talkpage';
-  let n = 0;
-  app.innerHTML = `${topBar('Mẫu câu giao tiếp', '')}<p class="lead2">Phần này tách riêng với phần học từ. Mỗi chủ đề có 6 nhóm mẫu câu, từ gọi tên, miêu tả, ra lệnh, hỏi đáp tới hội thoại thật giữa ba mẹ và bé, kèm 8 trò chơi luyện câu.</p>
-    ${GROUPS.filter(g => g.id === 1 || g.id === 2).map(g => `<h2>${g.vi}<small>${g.note}</small></h2><div class="tlist">${TOPICS.filter(t => t.group === g.id).map(t => {
-      const T = TALK[t.id], no = ++n, inner = `<span class="tno">${no}</span><span class="leaf3">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><small lang="en">${t.en}</small>`;
+  const gs = GROUPS.filter(g => g.id === 1 || g.id === 2), on = gs.find(g => 'g' + g.id === f);
+  app.innerHTML = `${topBar('Luyện câu', '')}<p class="lead2">Phần này tách riêng với phần học từ. Mỗi chủ đề có 6 nhóm mẫu câu, từ gọi tên, miêu tả, ra lệnh, hỏi đáp tới hội thoại thật giữa ba mẹ và bé, kèm 8 trò chơi luyện câu.</p>
+    <nav class="chips" aria-label="Nhóm chủ đề">${[{ id: '', vi: 'Tất cả' }, ...gs].map(g => `<a href="#talk${g.id === '' ? '' : '-g' + g.id}" ${(on ? on.id === g.id : g.id === '') ? 'aria-current="page"' : ''}>${g.vi}</a>`).join('')}</nav>
+    ${(on ? [on] : gs).map(g => `<h2>${g.vi}<small>${g.note}</small></h2><div class="tlist">${TOPICS.filter(t => t.group === g.id).map(t => {
+      const T = TALK[t.id], no = talkTopics().indexOf(t) + 1, inner = `<span class="tno">${no}</span><span class="leaf3">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><small lang="en">${t.en}</small>`;
       return T ? `<a class="tpad" href="#talk-${t.id}">${inner}<span class="tcount">${T.rows.length + T.talks.reduce((a, d) => a + d.lines.length, 0)} câu</span></a>` : `<div class="tpad off">${inner}<span class="tcount">Sắp có</span></div>`;
     }).join('')}</div>`).join('')}`;
 }

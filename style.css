@@ -948,3 +948,26 @@ body:not(.bare) #app{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 .yay{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
 .yay i{position:absolute;width:26px;height:26px;background:var(--c);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
 .yay i.h{clip-path:path("M13 23C5 17 0 13 0 8A6.5 6.5 0 0 1 13 4A6.5 6.5 0 0 1 26 8C26 13 21 17 13 23Z")}
+
+/* ---------- Hai phần học: Luyện từ và Luyện câu ---------- */
+.home .ways.big{flex:1;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px max(5vw,16px) 28px}
+.ways.big .way{display:grid;justify-items:center;align-content:start;gap:6px;min-height:0;padding:16px 14px 18px;border-radius:30px;text-align:center;box-shadow:0 8px 0 #00000029}
+.ways.big .wart{display:flex;justify-content:center;width:100%;height:84px;padding:10px 6px;border-radius:999px;background:#ffffffb3}
+.ways.big .wart .pic{width:33%;height:100%;margin:0 -2%}
+.ways.big .way b{font:800 clamp(26px,6vw,34px)/1.05 "Baloo 2",sans-serif}
+.ways.big .way small{max-width:34ch;font-size:15px}
+.ways.big .meter{width:min(100%,220px);height:10px;margin-top:4px;background:#00000014}
+.ways.big .wnum{font:700 14px/1 Lexend,sans-serif;color:#4b4a3a}
+.ways.big .warn{grid-column:1/-1}
+@media(max-width:620px){
+  .home .ways.big{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 12px 22px}
+  .ways.big .way{padding:12px 8px 14px;border-radius:24px}
+  .ways.big .wart{height:64px;padding:8px 4px}
+  .ways.big .way small{font-size:13px}
+}
+.chips a{flex:none;display:flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:22px;background:var(--paper);box-shadow:0 3px 0 var(--line);font:700 16px "Baloo 2",sans-serif}
+.chips a[aria-current]{background:var(--ink);color:var(--paper);box-shadow:none}
+.learnpage>.lead2{width:min(100% - 32px,1180px);margin:0 auto 10px}
+.learnpage .chips{margin-bottom:4px}
+.learnpage .river{flex:1;align-content:start}
+.talkpage .chips{padding-inline:0;margin-top:12px}

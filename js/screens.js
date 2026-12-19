@@ -17,28 +17,36 @@ const picker = (id, on, extra = '') => `<label class="pick"><span class="sr">Ch�
 const topBar = (text, back) => `<header class="top"><a class="round" href="#${back}" aria-label="Quay lại">${icon('back')}</a><h1>${text}</h1><span class="total" aria-label="${total()} sao">${starIcon(true)}${total()}</span></header>`;
 
 function home() {
-  const n = nextUp(), fresh = !total();
+  const n = nextUp(), fresh = !total() && !talkDone();
+  const wd = TOPICS.reduce((a, t) => a + topicDone(t), 0), wAll = TOPICS.length * LESSONS, td = talkDone(), tAll = talkAll();
   app.className = 'home';
   app.innerHTML = `<section class="hero">${homeScene()}
-      <header class="brand"><h1>Nghé Moo</h1><nav><a href="#parents">${pic('e:👪')}Góc ba mẹ</a></nav></header>
+      <header class="brand"><h1>Nghé Moo</h1><nav><a href="#album">${pic('e:⭐')}Hình dán <b>${stickers(ALL)}</b></a><a href="#parents">${pic('e:👪')}Góc ba mẹ</a></nav></header>
       <div class="greet"><button class="bigmoo" id="moo" aria-label="Chào Moo">${pic('moo')}</button>
-        <div class="bubble"><p><b lang="en">Hello! I am Moo.</b> ${n ? (fresh ? 'Cùng học tiếng Anh với mình nhé!' : `Bé đã có ${total()} sao. Mình học tiếp nào!`) : 'Bé đã làm hết các bài. Giỏi quá!'}</p>
-        ${n ? `<a class="btn" href="${n.href}">${fresh ? 'Bắt đầu' : `Bài ${n.no}: ${n.act.vi}`}${icon('next')}</a>` : '<a class="btn" href="#album">Xem hình dán</a>'}</div></div>
+        <div class="bubble"><p><b lang="en">Hello! I am Moo.</b> ${fresh ? 'Hôm nay bé muốn học gì nào? Chọn một phần bên dưới nhé!' : `Bé đã có ${total()} sao. Hôm nay mình học gì nào?`}</p>
+        ${n && !fresh ? `<a class="btn" href="${n.href}">Học tiếp từ: Bài ${n.no}${icon('next')}</a>` : ''}</div></div>
     </section>
-    <section class="ways" aria-label="Chọn cách học">
-      <button class="way w1" id="toTopics">${pic('e:🎒')}<span><b>Học từ vựng</b><small>${TOPICS.length} chủ đề, hơn ${(Math.floor(ALL.length / 100) * 100).toLocaleString('vi-VN')} từ</small></span>${icon('next')}</button>
-      <a class="way w2" href="#talk">${pic('e:💬')}<span><b>Học mẫu câu</b><small>${talkTopics().length} chủ đề, nói thành câu, 8 trò luyện câu</small></span>${icon('next')}</a>
-    </section>
-    <section class="river" id="topics" aria-label="Chọn chủ đề">${GROUPS.map(g => `<h2>${g.vi}<small>${g.note}</small></h2>${TOPICS.filter(t => t.group === g.id).map(t => `<a class="pad" href="#${t.id}"><span class="leaf">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><span class="count">${topicDone(t)}/${LESSONS} bài</span>${bar(topicDone(t), LESSONS)}</a>`).join('')}`).join('')}
-      <p class="warn">Máy này chưa có giọng đọc tiếng Anh nên app sẽ hiện chữ thay cho tiếng. Ba mẹ có thể thêm giọng đọc trong phần cài đặt ngôn ngữ của máy.</p></section>`;
-  $('#toTopics').onclick = () => $('#topics').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    <section class="ways big" aria-label="Chọn phần học">
+      <a class="way w1" href="#learn"><span class="wart">${['e:🐶', 'e:🍎', 'e:🚗'].map(x => pic(x)).join('')}</span><b>Luyện từ</b><small>${TOPICS.length} chủ đề, hơn ${(Math.floor(ALL.length / 100) * 100).toLocaleString('vi-VN')} từ. Nghe, nhìn hình và chơi để nhớ từ.</small>${bar(wd, wAll)}<span class="wnum">${wd}/${wAll.toLocaleString('vi-VN')} bài</span></a>
+      <a class="way w2" href="#talk"><span class="wart">${['e:💬', 'e:🗣️', 'e:👪'].map(x => pic(x)).join('')}</span><b>Luyện câu</b><small>${talkTopics().length} chủ đề mẫu câu và hội thoại. Nói thành câu hoàn chỉnh.</small>${bar(td, tAll)}<span class="wnum">${td}/${tAll} trò</span></a>
+      <p class="warn">Máy này chưa có giọng đọc tiếng Anh nên app sẽ hiện chữ thay cho tiếng. Ba mẹ có thể thêm giọng đọc trong phần cài đặt ngôn ngữ của máy.</p>
+    </section>`;
   $('#moo').onclick = () => { $('#moo').innerHTML = pic('moo:happy'); say('Hello! I am Moo.'); later(() => { $('#moo').innerHTML = pic('moo'); }, 1800); };
+}
+
+// Phần Luyện từ: chọn nhóm chủ đề, rồi chọn chủ đề. #learn hoặc #learn-1 (chỉ một nhóm).
+function learn(gid) {
+  const gs = GROUPS.filter(g => TOPICS.some(t => t.group === g.id)), on = gs.find(g => String(g.id) === gid);
+  app.className = 'learnpage';
+  app.innerHTML = `${topBar('Luyện từ', '')}<p class="lead2">Chọn nhóm, rồi chọn chủ đề. Mỗi chủ đề có 10 chặng, mỗi chặng 20 bài.</p>
+    <nav class="chips" aria-label="Nhóm chủ đề">${[{ id: '', vi: 'Tất cả' }, ...gs].map(g => `<a href="#learn${g.id === '' ? '' : '-' + g.id}" ${(on ? on.id === g.id : g.id === '') ? 'aria-current="page"' : ''}>${g.vi}</a>`).join('')}</nav>
+    <section class="river" aria-label="Chọn chủ đề">${(on ? [on] : gs).map(g => { const list = TOPICS.filter(t => t.group === g.id); return `<h2>${g.vi}<small>${g.note}, ${list.length} chủ đề</small></h2>${list.map(t => `<a class="pad" href="#${t.id}"><span class="leaf">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><span class="count">${topicDone(t)}/${LESSONS} bài</span>${bar(topicDone(t), LESSONS)}</a>`).join('')}`; }).join('')}</section>`;
 }
 
 function topic(t) {
   use(rowsOf(t)); app.className = 'topic ' + tone(t);
   const done = t.units.map((_, u) => unitDone(t, u)), now = done.findIndex(d => d < PER_UNIT);
-  app.innerHTML = `${topBar(t.vi, '')}<p class="sum"><span>${done.reduce((a, b) => a + b, 0)} trên ${LESSONS} bài đã xong, ${rowsOf(t).length} từ</span><a href="#words-${t.id}">Sổ từ của chủ đề</a><a href="#games-${t.id}">Chơi tự do</a></p>
+  app.innerHTML = `${topBar(t.vi, 'learn')}<p class="sum"><span>${done.reduce((a, b) => a + b, 0)} trên ${LESSONS} bài đã xong, ${rowsOf(t).length} từ</span><a href="#words-${t.id}">Sổ từ của chủ đề</a><a href="#games-${t.id}">Chơi tự do</a></p>
     <div class="units">${t.units.map((x, u) => `<a class="unit ${u === now ? 'now' : ''}" href="#${t.id}-${u + 1}">${cast(x, 3)}
       <span class="plate"><b>${x.vi}</b><span>Chặng ${u + 1}, ${x.words.length} từ${S.age === 'a3' && x.words.filter(hasPic).length < 5 ? ', hợp với bé từ 5 tuổi' : ''}</span>${bar(done[u], PER_UNIT)}</span>${done[u] === PER_UNIT ? `<span class="cup" role="img" aria-label="Đã hoàn thành">${pic('e:🏆')}</span>` : ''}</a>`).join('')}</div>`;
 }
@@ -70,7 +78,7 @@ function play(t, u, act) {
       if (free) return again(stars, msg);
       const was = unitDone(t, u), k = starKey(t, u, act.id); S.stars[k] = Math.max(S.stars[k] || 0, stars); save();
       const cup = was < PER_UNIT && unitDone(t, u) === PER_UNIT, nx = plan[at + 1];
-      const href = nx ? `#${base}-${nx.act.id}` : u < t.units.length - 1 ? `#${t.id}-${u + 2}` : '#', label = nx ? `Bài ${nx.no}: ${nx.act.vi}` : u < t.units.length - 1 ? `Sang chặng ${u + 2}` : 'Chọn chủ đề khác';
+      const href = nx ? `#${base}-${nx.act.id}` : u < t.units.length - 1 ? `#${t.id}-${u + 2}` : '#learn', label = nx ? `Bài ${nx.no}: ${nx.act.vi}` : u < t.units.length - 1 ? `Sang chặng ${u + 2}` : 'Chọn chủ đề khác';
       stage.className = 'stage';
       stage.innerHTML = `${scene(L.bg, [], 'bg')}<div class="result">${pic(cup ? 'e:🏆' : 'moo:happy')}<div class="won" role="img" aria-label="${stars} trên 3 sao">${[1, 2, 3].map(q => starIcon(q <= stars)).join('')}</div>
         <h2>${cup ? 'Bé nhận cúp!' : stars === 3 ? 'Xuất sắc!' : stars === 2 ? 'Giỏi lắm!' : 'Cố lên nhé!'}</h2><p>${cup ? `Bé đã làm xong cả ${PER_UNIT} bài của chặng ${L.unit.vi}.` : msg}</p>
@@ -201,7 +209,8 @@ function route() {
   const [a, b, d] = location.hash.slice(1).split('-'), t = TOPICS.find(x => x.id === a), u = b - 1;
   const act = t && t.units[u] && unitPlan(t, u).find(x => x.act.id === d)?.act;
   const ft = b === 'mix' ? MIX : TOPICS.find(x => x.id === b);
-  if (a === 'talk') { const tt = TOPICS.find(x => x.id === b && TALK[x.id]), g = TGAMES.find(x => x.id === d); if (tt && g) talkPlay(tt, g); else if (tt) talkTopic(tt); else talkHome(); }
+  if (a === 'talk') { const tt = TOPICS.find(x => x.id === b && TALK[x.id]), g = TGAMES.find(x => x.id === d); if (tt && g) talkPlay(tt, g); else if (tt) talkTopic(tt); else talkHome(b); }
+  else if (a === 'learn') learn(b);
   else if (a === 'games') { if (ft && FREE.includes(d) && canPlay(ft, d)) play(ft, null, actOf(d)); else games(b); }
   else if (a === 'words') words(b); else if (a === 'album') album(b);
   else if (act) play(t, u, act); else if (t && t.units[u]) unit(t, u); else if (t) topic(t); else if (a === 'parents') parents(); else home();
@@ -211,11 +220,11 @@ function route() {
 // Thanh mục chính ở cuối màn hình, ẩn khi đang chơi.
 const tabs = document.createElement('nav');
 tabs.className = 'mainbar'; tabs.setAttribute('aria-label', 'Mục chính');
-tabs.innerHTML = [['', 'Học bài', 'e:🎒'], ['games', 'Trò chơi', 'e:🎮'], ['talk', 'Mẫu câu', 'e:💬'], ['words', 'Sổ từ', 'e:📖'], ['album', 'Hình dán', 'e:⭐']].map(([h, v, a]) => `<a href="#${h}" data-tab="${h || 'home'}">${pic(a)}<span>${v}</span></a>`).join('');
+tabs.innerHTML = [['', 'Trang chủ', 'e:🏠'], ['learn', 'Luyện từ', 'e:🎒'], ['talk', 'Luyện câu', 'e:💬'], ['games', 'Trò chơi', 'e:🎮'], ['words', 'Sổ từ', 'e:📖']].map(([h, v, a]) => `<a href="#${h}" data-tab="${h || 'home'}">${pic(a)}<span>${v}</span></a>`).join('');
 document.body.append(tabs);
 function syncTabs(a) {
   const bare = /^(play|ages)/.test(app.className); document.body.classList.toggle('bare', bare); tabs.hidden = bare;
-  const cur = ['games', 'talk', 'words', 'album', 'parents'].includes(a) ? a : 'home';
+  const cur = ['learn', 'games', 'talk', 'words'].includes(a) ? a : TOPICS.some(x => x.id === a) ? 'learn' : a ? '' : 'home';
   tabs.querySelectorAll('a').forEach(x => x.dataset.tab === cur ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
 }
 addEventListener('hashchange', () => { route(); app.focus({ preventScroll: true }); });
