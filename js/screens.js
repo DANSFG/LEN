@@ -20,12 +20,12 @@ function home() {
   const n = nextUp(), fresh = !total();
   app.className = 'home';
   app.innerHTML = `<section class="hero">${homeScene()}
-      <header class="brand"><h1>Nghé Moo</h1><nav><a href="#games">Góc trò chơi</a><a href="#talk">Mẫu câu</a><a href="#words">Sổ từ</a><a href="#album">Hình dán <b>${stickers(ALL)}</b></a><a href="#parents">Góc ba mẹ</a></nav></header>
+      <header class="brand"><h1>Nghé Moo</h1><nav><a href="#parents">${pic('e:👪')}Góc ba mẹ</a></nav></header>
       <div class="greet"><button class="bigmoo" id="moo" aria-label="Chào Moo">${pic('moo')}</button>
         <div class="bubble"><p><b lang="en">Hello! I am Moo.</b> ${n ? (fresh ? 'Cùng học tiếng Anh với mình nhé!' : `Bé đã có ${total()} sao. Mình học tiếp nào!`) : 'Bé đã làm hết các bài. Giỏi quá!'}</p>
         ${n ? `<a class="btn" href="${n.href}">${fresh ? 'Bắt đầu' : `Bài ${n.no}: ${n.act.vi}`}${icon('next')}</a>` : '<a class="btn" href="#album">Xem hình dán</a>'}</div></div>
     </section>
-    <section class="river" aria-label="Chọn chủ đề">${GROUPS.map(g => `<h2>${g.vi}<small>${g.note}</small></h2>${TOPICS.filter(t => t.group === g.id).map(t => `<a class="pad" href="#${t.id}"><span class="leaf">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><span class="count">${topicDone(t)}/${LESSONS} bài</span></a>`).join('')}`).join('')}
+    <section class="river" aria-label="Chọn chủ đề">${GROUPS.map(g => `<h2>${g.vi}<small>${g.note}</small></h2>${TOPICS.filter(t => t.group === g.id).map(t => `<a class="pad" href="#${t.id}"><span class="leaf">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><span class="count">${topicDone(t)}/${LESSONS} bài</span>${bar(topicDone(t), LESSONS)}</a>`).join('')}`).join('')}
       <p class="warn">Máy này chưa có giọng đọc tiếng Anh nên app sẽ hiện chữ thay cho tiếng. Ba mẹ có thể thêm giọng đọc trong phần cài đặt ngôn ngữ của máy.</p></section>`;
   $('#moo').onclick = () => { $('#moo').innerHTML = pic('moo:happy'); say('Hello! I am Moo.'); later(() => { $('#moo').innerHTML = pic('moo'); }, 1800); };
 }
@@ -119,12 +119,43 @@ function words(id) {
 function games(id) {
   const t = id === 'mix' ? MIX : TOPICS.find(x => x.id === id) || MIX, list = FREE.filter(x => canPlay(t, x));
   app.className = 'games';
-  app.innerHTML = `${topBar('Góc trò chơi', '')}<p>Chọn từ của chủ đề nào, rồi chọn trò. Mỗi ván lấy từ khác nhau. Trả lời đúng vẫn được hình dán.</p><div class="row tools">${picker('gamePick', t.id, `<option value="mix" ${t.mixed ? 'selected' : ''}>Trộn tất cả các chủ đề</option>`)}</div>
-    <div class="path">${list.map(x => { const a = actOf(x); return `<a class="stop" href="#games-${t.id}-${x}"><span class="leafy">${pic(a.art)}</span><b>${a.vi}</b></a>`; }).join('')}</div>`;
+  const kinds = GAME_KINDS.filter(k => k.id === 'all' || list.some(x => kindOf(x).includes(k.id)));
+  if (!kinds.some(k => k.id === gameKind)) gameKind = 'all';
+  app.innerHTML = `${topBar('Góc trò chơi', '')}<p>Chọn từ của chủ đề nào, rồi chọn trò. Mỗi ván lấy từ khác nhau. Trả lời đúng vẫn được hình dán.</p>
+    <div class="row tools">${picker('gamePick', t.id, `<option value="mix" ${t.mixed ? 'selected' : ''}>Trộn tất cả các chủ đề</option>`)}<input type="search" id="gameFind" placeholder="Tìm tên trò chơi" aria-label="Tìm trò chơi"></div>
+    <div class="chips" role="group" aria-label="Nhóm trò chơi">${kinds.map(k => `<button data-kind="${k.id}" aria-pressed="${k.id === gameKind}">${k.vi}</button>`).join('')}</div>
+    <p class="gamecount" aria-live="polite"></p>
+    <div class="path">${list.map(x => { const a = actOf(x); return `<a class="stop" href="#games-${t.id}-${x}" data-kind="${kindOf(x).join(' ')}" data-name="${fold(a.vi)}"><span class="leafy">${pic(a.art)}</span><b>${a.vi}</b></a>`; }).join('')}</div>`;
+  const stops = $$('.games .path .stop'), found = $('.gamecount'), find = $('#gameFind');
+  const show = () => {
+    const q = fold(find.value.trim()); let n = 0;
+    stops.forEach(s => { const ok = (gameKind === 'all' || s.dataset.kind.split(' ').includes(gameKind)) && (!q || s.dataset.name.includes(q)); s.hidden = !ok; n += ok; });
+    found.textContent = n ? `${n} trò` : 'Không có trò nào khớp. Thử chọn "Tất cả" hoặc tìm tên khác.';
+  };
+  $$('.chips button').forEach(b => b.onclick = () => { gameKind = b.dataset.kind; $$('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(); });
+  find.oninput = show; show();
   $('#gamePick').onchange = ev => { location.hash = 'games-' + ev.target.value; };
 }
+// Nhóm trò trong Góc trò chơi. Một trò có thể thuộc nhiều nhóm.
+const GAME_KINDS = [{ id: 'all', vi: 'Tất cả' }, { id: 'look', vi: 'Nhìn và nghe' }, { id: 'abc', vi: 'Chữ cái, đánh vần' }, { id: 'fast', vi: 'Phản xạ nhanh' }, { id: 'two', vi: 'Chơi hai người' }];
+const SPELLING = new Set([...READING, 'spell', 'frog', 'snake', 'trace']), TWO = new Set(['duel']);
+const kindOf = id => [SPELLING.has(id) ? 'abc' : 'look', ...(SMALL_TARGET.has(id) ? ['fast'] : []), ...(TWO.has(id) ? ['two'] : [])];
+let gameKind = 'all';
 
+// Cổng ba mẹ: giữ nút 2 giây mới vào được, để bé không lỡ tay đổi tuổi hay xóa kết quả.
+let grown = false;
+function gate() {
+  app.className = 'grownup';
+  app.innerHTML = `${topBar('Góc ba mẹ', '')}<div class="hold">${pic('e:👪')}<h2>Phần này dành cho ba mẹ</h2><p>Bấm và giữ nút bên dưới khoảng 2 giây để vào.</p><button class="btn holdbtn" id="hold"><i aria-hidden="true"></i><span>Giữ để vào</span></button></div>`;
+  const b = $('#hold'); let gen = 0;
+  const start = ev => { if (ev.type === 'keydown' && (ev.repeat || (ev.key !== ' ' && ev.key !== 'Enter'))) return; ev.preventDefault(); const g = ++gen; b.classList.add('on'); later(() => { if (g === gen) { grown = true; parents(); } }, 2000); };
+  const stop = () => { gen++; b.classList.remove('on'); };
+  b.addEventListener('pointerdown', start); b.addEventListener('keydown', start);
+  ['pointerup', 'pointerleave', 'pointercancel', 'keyup', 'blur'].forEach(e => b.addEventListener(e, stop));
+  b.oncontextmenu = ev => ev.preventDefault();
+}
 function parents() {
+  if (!grown) return gate();
   app.className = 'parents';
   const seen = ALL.filter(w => S.words[w[0]]), hard = seen.filter(w => stat(w[0]).no).sort((a, b) => stat(b[0]).no - stat(a[0]).no).slice(0, 8);
   const done = TOPICS.map(topicDone);
@@ -158,7 +189,7 @@ function ages() {
 
 function route() {
   cleanup(); use([]);
-  if (!AGES.some(x => x.id === S.age)) return ages();
+  if (!AGES.some(x => x.id === S.age)) { ages(); return syncTabs(''); }
   const [a, b, d] = location.hash.slice(1).split('-'), t = TOPICS.find(x => x.id === a), u = b - 1;
   const act = t && t.units[u] && unitPlan(t, u).find(x => x.act.id === d)?.act;
   const ft = b === 'mix' ? MIX : TOPICS.find(x => x.id === b);
@@ -166,7 +197,18 @@ function route() {
   else if (a === 'games') { if (ft && FREE.includes(d) && canPlay(ft, d)) play(ft, null, actOf(d)); else games(b); }
   else if (a === 'words') words(b); else if (a === 'album') album(b);
   else if (act) play(t, u, act); else if (t && t.units[u]) unit(t, u); else if (t) topic(t); else if (a === 'parents') parents(); else home();
+  syncTabs(a);
   scrollTo(0, 0);
+}
+// Thanh mục chính ở cuối màn hình, ẩn khi đang chơi.
+const tabs = document.createElement('nav');
+tabs.className = 'mainbar'; tabs.setAttribute('aria-label', 'Mục chính');
+tabs.innerHTML = [['', 'Học bài', 'e:🎒'], ['games', 'Trò chơi', 'e:🎮'], ['talk', 'Mẫu câu', 'e:💬'], ['words', 'Sổ từ', 'e:📖'], ['album', 'Hình dán', 'e:⭐']].map(([h, v, a]) => `<a href="#${h}" data-tab="${h || 'home'}">${pic(a)}<span>${v}</span></a>`).join('');
+document.body.append(tabs);
+function syncTabs(a) {
+  const bare = /^(play|ages)/.test(app.className); document.body.classList.toggle('bare', bare); tabs.hidden = bare;
+  const cur = ['games', 'talk', 'words', 'album', 'parents'].includes(a) ? a : 'home';
+  tabs.querySelectorAll('a').forEach(x => x.dataset.tab === cur ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
 }
 addEventListener('hashchange', () => { route(); app.focus({ preventScroll: true }); });
 route();

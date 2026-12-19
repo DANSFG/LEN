@@ -146,7 +146,9 @@ function freeRows(t) {
   const small = level().id === 'a3', rows = t.mixed ? TOPICS.filter(x => x.group).flatMap(rowsOf) : rowsOf(t), seen = new Set();
   return shuffle(rows).filter(x => { if (small && !hasPic(x)) return false; const k = [x[0].toLowerCase(), clean(x[1]), x[6]].filter(Boolean); if (k.some(q => seen.has(q))) return false; k.forEach(q => seen.add(q)); return true; });
 }
-const canPlay = (t, id) => { const n = t.mixed ? 99 : 0; return (n || fit(id, rowsOf(t), level().id)) && !(level().id === 'a3' && ['hang', 'search', 'gap', 'order', 'wheel', 'cross', 'letter', 'train', 'write', 'lock', 'label', 'rain', 'initial', 'domino', 'vowel', 'typefall', 'caps', 'howlong', 'abc', 'correct', 'meaning', 'join', 'last', 'reveal', 'spellout', 'hear', 'riddle'].includes(id)) && !(['order', 'typefall', 'riddle'].includes(id) && level().id !== 'a7') && !(['sort', 'odd'].includes(id) && !t.group); };
+// Trò cần biết đọc chữ: bé 3–4 tuổi không chơi.
+const READING = new Set(['hang', 'search', 'gap', 'order', 'wheel', 'cross', 'letter', 'train', 'write', 'lock', 'label', 'rain', 'initial', 'domino', 'vowel', 'typefall', 'caps', 'howlong', 'abc', 'correct', 'meaning', 'join', 'last', 'reveal', 'spellout', 'hear', 'riddle']);
+const canPlay = (t, id) => { const n = t.mixed ? 99 : 0; return (n || fit(id, rowsOf(t), level().id)) && !(level().id === 'a3' && READING.has(id)) && !(['order', 'typefall', 'riddle'].includes(id) && level().id !== 'a7') && !(['sort', 'odd'].includes(id) && !t.group); };
 function freeLesson(t, actId) {
   const all = freeRows(t), rows = (fit(actId, all, level().id) || all).slice(0, actId === 'bingo' ? 16 : 12), r = Math.random;
   const bg = any(t.mixed ? ['day', 'sunset', 'forest', 'beach', 'space', 'river'] : t.units.map(x => x.bg));
