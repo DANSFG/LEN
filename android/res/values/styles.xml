@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Nền vàng giống trang chủ, để lúc mở app không bị chớp trắng. -->
+    <style name="Moo" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:statusBarColor">#ffcb3d</item>
+        <item name="android:navigationBarColor">#ffcb3d</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

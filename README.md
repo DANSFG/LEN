@@ -21,6 +21,18 @@ npx serve .
 
 rồi vào địa chỉ máy chủ in ra. Cũng có thể bật GitHub Pages cho kho này để có link chơi trực tuyến.
 
+## Đóng gói
+
+**itch.io:** nén `index.html`, `style.css` và thư mục `js` thành một tệp zip (index.html nằm ngay gốc zip), tải lên itch.io dạng HTML, chọn "This file will be played in the browser".
+
+**APK Android** (điện thoại, máy tính bảng Android 7.0 trở lên, chạy không cần mạng): cần JDK 17+ và Android SDK có `platforms;android-35`, `build-tools;35.0.0`. Không cần Android Studio hay Gradle.
+
+```
+node android/build.js
+```
+
+Kết quả ở `android/build/NgheMoo.apk`. Lần đầu script tự tạo khóa ký app ở `~/nghe-moo-key/` (mật khẩu trong `pass.txt`): hãy giữ thư mục này, các bản sau phải ký cùng khóa mới cài đè được bản cũ. Trong APK, giọng đọc dùng bộ đọc tiếng Anh của máy (Google Text-to-Speech) qua `window.NativeTTS`. Phông chữ lấy từ `android/fonts` (tải lại bằng `node android/get-fonts.js`); biểu tượng vẽ bằng `node android/make-icon.js`.
+
 ## Cấu trúc
 
 - `index.html`: trang chính

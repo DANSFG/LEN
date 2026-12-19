@@ -37,6 +37,8 @@ const cleanup = () => { const b = bin; bin = []; b.forEach(f => f()); hush(); };
 
 /* ---------- Giọng đọc tiếng Anh ---------- */
 const synth = window.speechSynthesis;
+// Trong app Android (APK), khung web không có giọng đọc: app gắn sẵn NativeTTS dùng giọng đọc của máy.
+const NATIVE = window.NativeTTS || null;
 let voice = null, voicesSeen = 0, waited = false;
 const VOICE_RANK = [/natural/i, /google us english/i, /(samantha|ava|allison|susan|karen).*(premium|enhanced)/i, /google uk english female/i, /samantha|ava|allison|karen|moira/i, /aria|jenny|libby|sonia/i, /google/i, /zira/i, /mark/i, /david/i];
 function pickVoice() {
@@ -48,12 +50,12 @@ function pickVoice() {
   voice = [...en].sort((a, b) => rank(a) - rank(b))[0] || null;
   document.documentElement.classList.toggle('novoice', noVoice());
 }
-const noVoice = () => !synth || (!voice && (voicesSeen > 0 || waited));
+const noVoice = () => !NATIVE && (!synth || (!voice && (voicesSeen > 0 || waited)));
 if (synth) { pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice); }
 setTimeout(() => { waited = true; pickVoice(); }, 2500);
 
 let sayToken = 0, sayTimers = [], utter = null;
-function hush() { sayToken++; sayTimers.forEach(clearTimeout); sayTimers = []; if (synth) synth.cancel(); }
+function hush() { sayToken++; sayTimers.forEach(clearTimeout); sayTimers = []; if (NATIVE) NATIVE.stop(); else if (synth) synth.cancel(); }
 // onWord(i) báo đang đọc tới chữ thứ i (để tô sáng trong truyện).
 function say(text, { rate = S.rate, onWord, onEnd } = {}) {
   hush();
@@ -65,6 +67,14 @@ function say(text, { rate = S.rate, onWord, onEnd } = {}) {
     return t;
   };
   if (noVoice()) { sayTimers.push(setTimeout(done, guess() + 200)); return; }
+  if (NATIVE) {
+    // App gọi lại window.__ttsEnd(id) khi đọc xong; máy không đọc được thì vẫn kết thúc sau một lúc.
+    const id = 'u' + me, t = onWord ? guess() : words.reduce((s, w) => s + (170 + w.length * 55) / rate, 0);
+    window.__ttsEnd = k => { if (k === id) done(); };
+    sayTimers.push(setTimeout(done, t * 2 + 3000));
+    NATIVE.speak(text, rate, id);
+    return;
+  }
   const u = utter = new SpeechSynthesisUtterance(text);
   u.lang = voice?.lang || 'en-US'; if (voice) u.voice = voice; u.rate = rate; u.pitch = 1.1;
   let real = false, begun = false;
