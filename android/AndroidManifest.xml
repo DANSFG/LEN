@@ -10,7 +10,7 @@
     </queries>
 
     <application
-        android:label="Nghé Moo"
+        android:label="Học Anh Văn"
         android:icon="@drawable/ic_launcher"
         android:roundIcon="@drawable/ic_launcher"
         android:theme="@style/Moo"

@@ -1,6 +1,6 @@
 // Đóng gói Nghé Moo cho điện thoại, máy tính bảng Android (7.0 trở lên), chạy không cần mạng:
-//   android/build/NgheMoo.apk  cài thẳng vào máy (gửi qua Drive, Zalo...)
-//   android/build/NgheMoo.aab  tải lên Google Play Console
+//   android/build/HocAnhVan.apk  cài thẳng vào máy (gửi qua Drive, Zalo...)
+//   android/build/HocAnhVan.aab  tải lên Google Play Console
 // Không cần Android Studio hay Gradle: chỉ dùng Android SDK (platform 36, build-tools 36.1.0), bundletool và JDK 17+.
 //
 // Chạy từ thư mục gốc của dự án:  node android/build.js
@@ -42,7 +42,7 @@ for (const [f, what] of [[BT, `build-tools ${TOOLS}`], [JAR, `platform android-$
 // Số phiên bản: tăng theo số commit để bản mới luôn cài đè được bản cũ (Play cũng đòi mã sau lớn hơn mã trước).
 const git = spawnSync('git', ['rev-list', '--count', 'HEAD'], { cwd: ROOT, encoding: 'utf8' });
 const code = parseInt(git.stdout, 10) || 1, name = `1.0.${code}`;
-console.log(`Nghé Moo ${name} (mã ${code})`);
+console.log(`Học Anh Văn ${name} (mã ${code})`);
 
 // 1. Chép trang web vào app; phông chữ lấy từ android/fonts thay cho Google Fonts để chạy không cần mạng.
 fs.rmSync(B, { recursive: true, force: true });
@@ -83,7 +83,7 @@ if (!fs.existsSync(KEY)) {
 }
 
 // 4. APK: gộp, căn chỉnh, ký.
-const RAW = path.join(B, 'unsigned.apk'), ALIGNED = path.join(B, 'aligned.apk'), APK = path.join(B, 'NgheMoo.apk');
+const RAW = path.join(B, 'unsigned.apk'), ALIGNED = path.join(B, 'aligned.apk'), APK = path.join(B, 'HocAnhVan.apk');
 link(RAW, []);
 run(aapt, ['add', RAW, 'classes.dex'], { cwd: DEX, stdio: ['ignore', 'ignore', 'inherit'] });
 // Trang web: thêm bằng đường dẫn tương đối viết dấu "/" (aapt2 -A trên Windows ghi "\", Android không đọc được).
@@ -97,7 +97,7 @@ run(q(path.join(BT, bat('apksigner'))), ['sign', '--ks', q(KEY), '--ks-key-alias
 run(q(path.join(BT, bat('apksigner'))), ['verify', q(APK)]);
 
 // 5. AAB cho Google Play: tài nguyên dạng protobuf, xếp theo cấu trúc mô-đun "base" rồi để bundletool đóng gói.
-const MOD = path.join(B, 'module'), PROTO = path.join(B, 'proto.zip'), BASE = path.join(B, 'base.zip'), AAB = path.join(B, 'NgheMoo.aab');
+const MOD = path.join(B, 'module'), PROTO = path.join(B, 'proto.zip'), BASE = path.join(B, 'base.zip'), AAB = path.join(B, 'HocAnhVan.aab');
 link(PROTO, ['--proto-format']);
 fs.mkdirSync(MOD, { recursive: true });
 run(ZIP, ['-xf', PROTO, '-C', MOD]);

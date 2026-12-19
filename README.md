@@ -31,7 +31,7 @@ rồi vào địa chỉ máy chủ in ra. Cũng có thể bật GitHub Pages cho
 node android/build.js
 ```
 
-Kết quả ở `android/build/`: `NgheMoo.apk` để cài thẳng vào máy, `NgheMoo.aab` để tải lên Google Play Console. Lần đầu script tự tạo khóa ký app ở `~/nghe-moo-key/` (mật khẩu trong `pass.txt`): hãy giữ thư mục này. Các bản APK sau phải ký cùng khóa mới cài đè được bản cũ; với Google Play, đây là khóa tải lên (Play App Signing giữ khóa ký app thật). Mã phiên bản tự tăng theo số commit. Trong APK, giọng đọc dùng bộ đọc tiếng Anh của máy (Google Text-to-Speech) qua `window.NativeTTS`. Phông chữ lấy từ `android/fonts` (tải lại bằng `node android/get-fonts.js`); biểu tượng vẽ bằng `node android/make-icon.js`.
+Kết quả ở `android/build/`: `HocAnhVan.apk` để cài thẳng vào máy, `HocAnhVan.aab` để tải lên Google Play Console. Lần đầu script tự tạo khóa ký app ở `~/nghe-moo-key/` (mật khẩu trong `pass.txt`): hãy giữ thư mục này. Các bản APK sau phải ký cùng khóa mới cài đè được bản cũ; với Google Play, đây là khóa tải lên (Play App Signing giữ khóa ký app thật). Mã phiên bản tự tăng theo số commit. Trong APK, giọng đọc dùng bộ đọc tiếng Anh của máy (Google Text-to-Speech) qua `window.NativeTTS`. Phông chữ lấy từ `android/fonts` (tải lại bằng `node android/get-fonts.js`); biểu tượng vẽ bằng `node android/make-icon.js`.
 
 ## Cấu trúc
 
