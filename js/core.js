@@ -83,6 +83,19 @@ const guessMs = (text, rate) => text.split(' ').reduce((t, w) => t + (170 + w.le
 
 let sayToken = 0, sayTimers = [], utter = null, speaking = false, sayNext = null, quietAt = 0, touchAt = -1e9;
 for (const ev of ['pointerdown', 'pointerup', 'click', 'keydown']) addEventListener(ev, () => { touchAt = performance.now(); }, true);
+// Bé hay ba mẹ chuyển sang cửa sổ, thẻ hay app khác: im ngay. Quay lại thì đọc lại từ chỗ đang dở.
+let away = document.hidden, sayHold = null, onBack = [];
+function setAway(on) {
+  if (on === away) return; away = on;
+  if (on) { sayHold?.(); try { ac?.suspend(); } catch (_) {} return; }
+  try { ac?.resume(); } catch (_) {}
+  const list = onBack; onBack = []; list.forEach(f => f());
+}
+document.addEventListener('visibilitychange', () => setAway(document.hidden));
+if (!NATIVE) { // trong app Android thì visibilitychange là đủ
+  addEventListener('blur', () => setAway(true)); addEventListener('focus', () => setAway(document.hidden));
+  addEventListener('pointerdown', () => setAway(false), true);
+}
 function hush() { sayToken++; speaking = false; sayNext = null; sayTimers.forEach(clearTimeout); sayTimers = []; if (NATIVE) NATIVE.stop(); else if (synth) synth.cancel(); }
 // Làm f sau ms, nhưng nếu Moo còn đang đọc thì đợi đọc xong đã (tối đa thêm 15 giây).
 function afterSay(f, ms) { let left = 150; const go = () => speaking && left-- > 0 ? later(go, 100) : f(); later(go, ms); }
@@ -114,9 +127,13 @@ function say(text, opt = {}) {
   const go = k => {
     if (me !== sayToken) return;
     if (k >= parts.length) return done();
-    // App bị ẩn đi thì dừng ở đây, mở lại thì đọc tiếp.
-    if (document.hidden) return document.addEventListener('visibilitychange', () => go(k), { once: true });
+    if (away) { onBack.push(() => go(k)); return; }
     const p = parts[k], est = guessMs(p.t, rate), began = performance.now(); let over = false;
+    sayHold = () => {
+      if (over || me !== sayToken) return; over = true;
+      sayTimers.forEach(clearTimeout); sayTimers = []; onBack.push(() => go(k));
+      if (NATIVE) NATIVE.stop(); else synth?.cancel();
+    };
     // spoken = false: máy không phát được tiếng, vẫn chờ đúng nhịp đọc để bé kịp nhìn chữ.
     const next = spoken => {
       if (over || me !== sayToken) return; over = true;
@@ -152,6 +169,7 @@ function say(text, opt = {}) {
 /* ---------- Tiếng động ---------- */
 let ac;
 function beep(notes) {
+  if (away) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
     if (ac.state === 'suspended') ac.resume();
