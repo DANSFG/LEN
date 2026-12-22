@@ -96,8 +96,10 @@ function say(text, opt = {}) {
   hush();
   const me = sayToken, { rate = S.rate } = opt, job = sayLast = { onWord: opt.onWord, onEnd: opt.onEnd };
   const at = (f, ms) => { sayTimers.push(setTimeout(() => me === sayToken && f(), ms)); };
-  const words = text.split(' '), many = words.length > 1 && byWord();
-  const parts = many ? sayParts(text) : [{ t: text, i: 0, n: words.length, gap: 0 }];
+  const words = text.split(' '), apart = words.length > 1 && byWord();
+  // Trên trình duyệt, máy thêm quãng lặng dài sau mỗi lượt đọc: đọc cả câu một lượt, ngắt từng từ bằng dấu phẩy.
+  const oneGo = apart && !NATIVE, many = apart && !oneGo;
+  const parts = many ? sayParts(text) : [{ t: oneGo ? sayParts(text).map((p, k, a) => k + 1 < a.length && !/[.!?,;:]["']?$/.test(p.t) ? p.t + ',' : p.t).join(' ') : text, i: 0, n: words.length, gap: 0 }];
   speaking = true;
   const done = () => {
     if (me !== sayToken) return;
@@ -135,7 +137,7 @@ function say(text, opt = {}) {
     if (!many) u.onboundary = ev => { // đọc cả câu: tô đúng chữ máy đang đọc
       if (me !== sayToken || over || (ev.name && ev.name !== 'word')) return;
       if (!u.real) { u.real = true; sayTimers.forEach(clearTimeout); sayTimers = []; at(() => next(true), est * 2 + 3000); }
-      job.onWord?.(text.slice(0, ev.charIndex + 1).split(' ').length - 1);
+      job.onWord?.(p.t.slice(0, ev.charIndex + 1).split(' ').length - 1);
     };
     u.onend = () => next(true);
     u.onerror = () => { if (!over && me === sayToken) { light(p); next(false); } };
