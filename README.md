@@ -47,3 +47,5 @@ Kết quả ở `android/build/`: `HocAnhVan.apk` để cài thẳng vào máy, 
 - `js/screens.js`: các màn hình
 
 **Trang Google Play:** nội dung chữ (tên, mô tả, câu trả lời phần Nội dung ứng dụng) ở `store/listing.md`; chính sách quyền riêng tư ở `privacy.html`. Biểu tượng 512 px, ảnh nổi bật và ảnh chụp màn hình tạo bằng `node store/make.js` (cần Edge hoặc Chrome), kết quả ở `store/out/`.
+
+**Windows (exe):** chạy `node android/build.js` rồi `node windows/build.js`, kết quả ở `windows/build/HocAnhVan.exe`. App mở trong cửa sổ riêng bằng Edge hoặc Chrome có sẵn trên máy, không cần mạng.

@@ -2,3 +2,4 @@ android/build/
 *.jks
 store/out/
 _shot.html
+windows/build/

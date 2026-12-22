@@ -49,13 +49,15 @@ function pickVoice() {
   voicesSeen = v.length;
   const en = v.filter(x => /^en/i.test(x.lang));
   // Ưu tiên giọng nghe rõ, tự nhiên nhất có trên máy: giọng "Natural" của Microsoft, giọng Google, giọng chất lượng cao của Apple; giọng máy cũ (Zira, David) để sau cùng.
-  const rank = x => { const i = VOICE_RANK.findIndex(r => r.test(x.name)); return (/en[-_](us|gb)/i.test(x.lang) ? 0 : 100) + (i < 0 ? VOICE_RANK.length : i); };
+  const off = navigator.onLine === false; // mất mạng thì dùng giọng có sẵn trong máy
+  const rank = x => { const i = VOICE_RANK.findIndex(r => r.test(x.name)); return (off && !x.localService ? 1000 : 0) + (/en[-_](us|gb)/i.test(x.lang) ? 0 : 100) + (i < 0 ? VOICE_RANK.length : i); };
   voice = [...en].sort((a, b) => rank(a) - rank(b))[0] || null;
   document.documentElement.classList.toggle('novoice', noVoice());
 }
 // Trong app Android, status() = 2 là máy chưa có giọng đọc tiếng Anh.
 const noVoice = () => NATIVE ? NATIVE.status?.() === 2 : (!synth || (!voice && (voicesSeen > 0 || waited)));
 window.__ttsState = () => pickVoice();
+for (const ev of ['online', 'offline']) addEventListener(ev, pickVoice);
 if (synth) { pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice); }
 setTimeout(() => { waited = true; pickVoice(); }, 2500);
 
