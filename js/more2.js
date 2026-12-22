@@ -303,7 +303,7 @@ Object.assign(PLAY, {
       const clear = () => $$('.square', stage).forEach(s => s.classList.remove('done'));
       const play = async () => {
         lock = true; at = 0; clear(); board.innerHTML = seq.map(() => '<i class="dot2"></i>').join(''); const dots = $$('.dot2', board);
-        for (let j = 0; j < seq.length; j++) { dots[j].classList.add('on'); if (show) dots[j].innerHTML = pic(seq[j]); say(seq[j]); await wait(1300); }
+        for (let j = 0; j < seq.length; j++) { dots[j].classList.add('on'); if (show) dots[j].innerHTML = pic(seq[j]); await heard(seq[j]); await wait(350); }
         lock = false; announce('Đến lượt bé nhảy');
       };
       $('#again2', stage).onclick = () => { if (!lock) play(); };
@@ -622,10 +622,10 @@ Object.assign(PLAY, {
       stage.innerHTML = `${scene(L.bg, [], 'bg')}<div class="earsgame"><div class="target2">${pic('b:' + w)}${L.small ? '' : word(w, '')}</div><p class="board hintline">Moo đọc một dãy từ. Bé đếm xem có mấy lần từ này nhé!</p><div class="beads">${seq.map(() => '<i></i>').join('')}</div><div class="answers" hidden><div class="opts${max === 3 ? ' four' : ''}">${Array.from({ length: max + 1 }, (_, i) => `<button data-n="${i + 1}" aria-label="${i + 1} lần"><b class="digit">${i + 1}</b></button>`).join('')}</div></div><button class="btn plain" id="re2">${icon('again')}Nghe lại</button></div>`;
       const beads = $$('.beads i', stage), box = $('.answers', stage), re = $('#re2', stage);
       const play = async () => {
-        lock = true; re.disabled = true; box.hidden = true; beads.forEach(b => { b.className = ''; b.innerHTML = ''; }); say(w); await wait(1300);
+        lock = true; re.disabled = true; box.hidden = true; beads.forEach(b => { b.className = ''; b.innerHTML = ''; }); await heard(w); await wait(700);
         for (let j = 0; j < seq.length; j++) {
           beads[j].className = 'on'; if (noVoice()) beads[j].innerHTML = pic('b:' + seq[j]);
-          await new Promise(ok => { say(seq[j], { onEnd: ok }); later(ok, 2600); }); await wait(250);
+          await heard(seq[j]); await wait(250);
           beads[j].className = 'past'; beads[j].innerHTML = '';
         }
         box.hidden = false; re.disabled = false; lock = false;

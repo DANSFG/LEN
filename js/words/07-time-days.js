@@ -158,7 +158,7 @@ dry season|n|ˈdraɪ ˌsiːzn|mùa khô|Rivers are low in the dry season.|Mùa k
 # Thiên tai|night
 flood|n|flʌd|lũ lụt|The flood covered the rice fields.|Lũ ngập hết ruộng lúa.|🌊
 earthquake|n|ˈɜːrθkweɪk|động đất|The earthquake shook our house.|Động đất làm rung nhà tôi.|🏚️
-drought|n|draʊt|hạn hán|The drought killed the corn.|Hạn hán làm ngô chết.|🏜️
+drought|n|draʊt|hạn hán|The river is dry in the drought.|Sông cạn nước vì hạn hán.|🏜️
 landslide|n|ˈlændslaɪd|lở đất|A landslide blocked the road.|Lở đất chắn ngang đường.
 tsunami|n|tsuːˈnɑːmi|sóng thần|After the tsunami, they built new homes.|Sau sóng thần, họ dựng nhà mới.
 volcano|n|vɑːlˈkeɪnoʊ|núi lửa|The volcano sent up smoke.|Núi lửa phun khói.|🌋

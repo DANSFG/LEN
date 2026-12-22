@@ -22,7 +22,8 @@ Bé 3–9 tuổi học tiếng Anh qua trò chơi, hơn 2.500 từ và mẫu câ
 Học Anh Văn giúp bé từ 3 đến 9 tuổi làm quen và nhớ tiếng Anh qua hình ảnh, giọng đọc và trò chơi, cùng chú nghé Moo dễ thương. Ba mẹ chọn tuổi của bé, app tự chọn bài vừa sức.
 
 LUYỆN TỪ
-• 43 chủ đề gần gũi: con vật, đồ ăn, màu sắc, cơ thể, gia đình, trường học, nghề nghiệp, thời tiết, khủng long, nông trại...
+• Bảng chữ cái 26 chữ, có tên chữ, từ mẫu và giọng đọc.
+• 44 chủ đề gần gũi: từ nền tảng, con vật, đồ ăn, màu sắc, cơ thể, gia đình, trường học, nghề nghiệp, thời tiết, khủng long, nông trại...
 • Hơn 2.500 từ, mỗi từ có hình minh họa, phiên âm, nghĩa tiếng Việt và câu ví dụ.
 • Mỗi chủ đề có 200 bài chia thành nhiều chặng: học từ mới, đọc truyện tranh, rồi chơi để nhớ từ.
 
@@ -35,7 +36,7 @@ HƠN 100 TRÒ CHƠI
 Chọc bong bóng, câu cá, lật thẻ, mê cung, lô tô, xây tháp, ô chữ, sút bóng, nhịp trống, đập niêu, rồng rắn lên mây, thi tài hai bạn trên cùng một máy...
 
 DÀNH CHO BA MẸ
-• Góc ba mẹ xem bé đã làm bao nhiêu bài, thuộc bao nhiêu từ, từ nào bé hay nhầm; chỉnh tuổi và tốc độ đọc.
+• Góc ba mẹ xem bé đã làm bao nhiêu bài, thuộc bao nhiêu từ, từ nào bé hay nhầm; chỉnh tuổi, tốc độ và cách đọc (rõ từng từ hoặc liền mạch).
 • Sổ từ để tra lại mọi từ, có hình và giọng đọc.
 • Sao, cúp và sổ hình dán giúp bé hứng thú mỗi ngày.
 

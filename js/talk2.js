@@ -47,7 +47,7 @@ const askOf = T => { const q = uniq(qaOf(T).map(x => plain(x.q)).concat(lines1(T
 function rounds(n, hud, what, draw, a = 1, b = 3) {
   const st = { i: 0, slips: 0 }; let busy = false;
   hud.steps(n); hud.at(0);
-  const step = (ms = 1600) => { if (busy) return; busy = true; hud.at(++st.i); later(() => { busy = false; st.i < n ? draw(st, step) : hud.finish(starsBy(st.slips, a, b), doneMsg(st.slips, what)); }, ms); };
+  const step = (ms = 1600) => { if (busy) return; busy = true; hud.at(++st.i); afterSay(() => { busy = false; st.i < n ? draw(st, step) : hud.finish(starsBy(st.slips, a, b), doneMsg(st.slips, what)); }, ms); };
   draw(st, step);
 }
 const arena = (C, html) => `${scene(C.bg, [], 'bg')}<div class="arena">${html}</div>`;

@@ -48,7 +48,7 @@ hand|n|hænd|bàn tay|Hold my hand when we cross the street.|Nắm tay mẹ khi 
 palm|n|pɑːm|lòng bàn tay|She held the seed in her palm.|Cô ấy giữ hạt giống trong lòng bàn tay.|🫴
 fist|n|fɪst|nắm đấm|Make a fist, then open your hand.|Nắm tay lại rồi mở ra.|✊
 # Các ngón tay|room
-finger|n|ˈfɪŋɡər|ngón tay|I cut my finger with a knife.|Tôi bị dao cắt vào ngón tay.|🖐️
+finger|n|ˈfɪŋɡər|ngón tay|Point with your finger.|Hãy chỉ bằng ngón tay của bạn.|🖐️
 thumb|n|θʌm|ngón tay cái|The baby is sucking his thumb.|Em bé đang mút ngón tay cái.|👍
 index finger|n|ˈɪndeks ˌfɪŋɡər|ngón trỏ|Point with your index finger.|Chỉ bằng ngón trỏ.|☝️
 middle finger|n|ˌmɪdl ˈfɪŋɡər|ngón giữa|The middle finger is the longest.|Ngón giữa dài nhất.|@hand,50,20,11
@@ -79,8 +79,8 @@ skin|n|skɪn|da|Babies have very soft skin.|Em bé có làn da rất mềm.
 # Bên trong cơ thể|sea
 heart|n|hɑːrt|tim|My heart beats fast when I run.|Tim tôi đập nhanh khi chạy.|🫀
 brain|n|breɪn|não|Your brain needs sleep.|Não cần được ngủ.|🧠
-lung|n|lʌŋ|phổi|Smoking damages your lungs.|Hút thuốc hại phổi.|🫁
-liver|n|ˈlɪvər|gan|Too much alcohol hurts the liver.|Uống nhiều rượu hại gan.
+lung|n|lʌŋ|phổi|Your lungs help you breathe.|Phổi giúp bạn thở.|🫁
+liver|n|ˈlɪvər|gan|The liver keeps your blood clean.|Gan giúp máu của bạn sạch.
 kidney|n|ˈkɪdni|thận|Drink water to keep your kidneys healthy.|Uống nước để thận khỏe.
 blood|n|blʌd|máu|There's blood on your knee.|Đầu gối bạn chảy máu kìa.|🩸
 vein|n|veɪn|tĩnh mạch|The nurse looked for a vein in my arm.|Y tá tìm ven trên tay tôi.

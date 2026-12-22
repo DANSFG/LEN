@@ -22,7 +22,7 @@ lonely|adj|ˈloʊnli|cô đơn|Grandpa feels lonely in the big house.|Ông thấ
 upset|adj|ʌpˈset|bực, buồn bực|She is upset because we forgot her.|Cô ấy buồn bực vì chúng tôi quên cô ấy.|😠
 disappointed|adj|ˌdɪsəˈpɔɪntɪd|thất vọng|I was disappointed when it rained.|Trời mưa làm tôi thất vọng.|😞
 homesick|adj|ˈhoʊmsɪk|nhớ nhà|He got homesick on the first night.|Đêm đầu tiên cậu ấy nhớ nhà.|🏠
-heartbroken|adj|ˈhɑːrtbroʊkən|tan nát cõi lòng|She was heartbroken when her cat died.|Cô ấy đau lòng khi con mèo chết.|💔
+heartbroken|adj|ˈhɑːrtbroʊkən|tan nát cõi lòng|She was heartbroken when her cat got lost.|Cô ấy đau lòng khi con mèo đi lạc.|💔
 guilty|adj|ˈɡɪlti|có lỗi|I felt guilty after I lied.|Nói dối xong tôi thấy có lỗi.
 sorry|adj|ˈsɑːri|thấy tiếc, xin lỗi|I'm sorry I'm late.|Xin lỗi, tôi đến muộn.|🙇
 hurt|adj|hɜːrt|bị tổn thương|His words made me feel hurt.|Lời cậu ấy làm tôi tổn thương.|🤕

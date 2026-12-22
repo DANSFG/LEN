@@ -305,10 +305,10 @@ Object.assign(PLAY, {
     stage.innerHTML = `${scene('night', [], 'bg')}<div class="prompt"><span class="board">Nghe và nhớ nhé</span><button class="btn teal" id="replay">${icon('again')}Nghe lại</button></div><div class="lamps">${set.map(w => `<button class="lamp" data-w="${w}" aria-label="${w}">${L.lv.id === 'a7' ? word(w) : pic(w)}</button>`).join('')}</div>`;
     const els = $$('.lamp', stage), board = $('.board', stage); let seq = [], k = 0, lock = true;
     const flash = (el, ms = 620) => { el.classList.add('glowing'); later(() => el.classList.remove('glowing'), ms); };
-    const play = () => {
-      lock = true; k = 0; board.textContent = 'Nghe và nhớ nhé'; const gap = 1150 / Math.max(.8, L.speed);
-      seq.forEach((n, i) => later(() => { flash(els[n]); say(set[n]); }, 500 + i * gap));
-      later(() => { lock = false; board.textContent = `Đến lượt bé: ${seq.length} chiếc đèn`; }, 500 + seq.length * gap);
+    const play = async () => {
+      lock = true; k = 0; board.textContent = 'Nghe và nhớ nhé'; await wait(500);
+      for (const n of seq) { els[n].classList.add('glowing'); await Promise.all([heard(set[n]), wait(620)]); els[n].classList.remove('glowing'); await wait(260 / L.speed); }
+      lock = false; board.textContent = `Đến lượt bé: ${seq.length} chiếc đèn`;
     };
     const round = () => { hud.at(r); seq = []; while (seq.length < lens[r]) { const n = Math.random() * 4 | 0; if (n !== seq[seq.length - 1]) seq.push(n); } play(); };
     $('#replay').onclick = () => { if (!lock) play(); };

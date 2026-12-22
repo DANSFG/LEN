@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -39,6 +41,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC); // phím âm lượng chỉnh đúng tiếng của app
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(YELLOW);
         web = new WebView(this);
@@ -82,13 +85,15 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
 
     @Override
     public void onInit(int status) {
-        if (status != TextToSpeech.SUCCESS) { broken = true; return; }
+        if (status != TextToSpeech.SUCCESS) { missing(); return; }
         int r = tts.setLanguage(Locale.US);
         if (r < 0) r = tts.setLanguage(Locale.UK);
         if (r < 0) r = tts.setLanguage(Locale.ENGLISH);
-        if (r < 0) { broken = true; return; }
+        if (r < 0) { missing(); return; }
         pickVoice();
-        tts.setPitch(1.1f);
+        tts.setPitch(1f); // cao độ tự nhiên, nghe rõ âm nhất
+        tts.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
         tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
             @Override public void onStart(String id) { }
             @Override public void onDone(String id) { ended(id); }
@@ -96,8 +101,21 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             @Override public void onStop(String id, boolean interrupted) { }
         });
         ready = true;
+        tellState();
         String[] p = pending; pending = null;
         if (p != null) speakNow(p[0], Float.parseFloat(p[1]), p[2]);
+    }
+
+    /** Máy không có giọng tiếng Anh: báo cho trang web hiện chữ thay tiếng và nhắc ba mẹ cài giọng đọc. */
+    private void missing() {
+        broken = true;
+        String[] p = pending; pending = null;
+        tellState();
+        if (p != null) ended(p[2]);
+    }
+
+    private void tellState() {
+        web.post(() -> web.evaluateJavascript("window.__ttsState&&window.__ttsState()", null));
     }
 
     /** Chọn giọng tiếng Anh tốt nhất đã cài trong máy (không cần mạng), ưu tiên giọng Mỹ. */
@@ -140,6 +158,23 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             speakNow(text, (float) rate, id);
         }
 
+        /** 0: đang nạp, 1: đọc được, 2: máy chưa có giọng tiếng Anh. */
+        @JavascriptInterface
+        public int status() {
+            return broken ? 2 : ready ? 1 : 0;
+        }
+
+        /** Mở cài đặt giọng đọc của máy (nút này chỉ có trong Góc ba mẹ). */
+        @JavascriptInterface
+        public void settings() {
+            runOnUiThread(() -> {
+                try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); }
+                catch (Exception e) {
+                    try { startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { }
+                }
+            });
+        }
+
         @JavascriptInterface
         public void stop() {
             pending = null;
@@ -174,6 +209,11 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     protected void onResume() {
         super.onResume();
         web.onResume();
+        if (broken) { // ba mẹ vừa cài giọng đọc xong: thử lại
+            broken = false;
+            if (tts != null) tts.shutdown();
+            tts = new TextToSpeech(this, this);
+        }
     }
 
     @Override

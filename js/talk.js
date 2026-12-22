@@ -64,7 +64,7 @@ const talkDialog = (d, i) => `<article class="dlg"><h3>${esc(d.title)}<small>${e
 let reading = 0;
 async function readAll(lines) {
   const me = ++reading;
-  for (const l of lines) { if (me !== reading) return; await new Promise(ok => { talkSay(sayable(l.en), { onEnd: ok }); later(ok, 12000); }); await wait(700); }
+  for (const l of lines) { if (me !== reading) return; await new Promise(ok => { talkSay(sayable(l.en), { onEnd: ok }); later(ok, 40000); }); await wait(700); }
 }
 
 function talkTopic(t) {
@@ -95,7 +95,7 @@ function talkPlay(t, g) {
     steps: n => { pips.innerHTML = '<i></i>'.repeat(n); },
     at: n => { [...pips.children].forEach((x, i) => x.className = i < n ? 'on' : i === n ? 'cur' : ''); pips.setAttribute('aria-label', `Đã xong ${n} trên ${pips.children.length}`); },
     finish(stars, msg) {
-      if (hud.over) return; hud.over = true; hud.at(pips.children.length); cleanup(); fanfare();
+      if (hud.over) return; hud.over = true; hud.at(pips.children.length); cleanup(true); fanfare();
       S.talk = S.talk || {}; const k = `${t.id}-${g.id}`; S.talk[k] = Math.max(S.talk[k] || 0, stars); save();
       stage.className = 'stage';
       stage.innerHTML = `${scene(C.bg, [], 'bg')}<div class="result">${pic('moo:happy')}<div class="won" role="img" aria-label="${stars} trên 3 sao">${[1, 2, 3].map(q => starIcon(q <= stars)).join('')}</div><h2>${stars === 3 ? 'Xuất sắc!' : stars === 2 ? 'Giỏi lắm!' : 'Cố lên nhé!'}</h2><p>${msg}</p>
@@ -121,7 +121,7 @@ const TGAMES = [
 ];
 // Chia đều các câu cho n lượt, hết vòng mới lặp lại.
 const deal = (list, n) => { const out = []; while (out.length < n && list.length) out.push(...shuffle(list)); return out.slice(0, n); };
-const hearIt = (s, ms = 12000) => new Promise(ok => { talkSay(s, { onEnd: ok }); later(ok, ms); });
+const hearIt = (s, ms = 40000) => new Promise(ok => { talkSay(s, { onEnd: ok }); later(ok, ms); });
 const avatar = who => pic('e:' + (WHO[who] || '🙂'));
 const askOpts = (opts, ok, html) => `<div class="topts">${opts.map(x => `<button data-ok="${x === ok ? 1 : 0}" lang="en">${html(x)}</button>`).join('')}</div>`;
 // Chạm lựa chọn: sai thì rung và tính một lần nhầm, đúng thì khóa cả lượt (bé chạm hai lần cũng không nhảy câu) rồi gọi win(nút).
@@ -192,7 +192,7 @@ const TPLAY = {
       stage.innerHTML = `${scene(C.bg, [], 'bg')}<div class="arena"><div class="think"><span class="kid">${pic('e:🧒')}</span><div class="cloud2"><p>${esc(r.ctx)}</p><p class="vi3"${hide ? ' hidden' : ''}>Con muốn nói: “${esc(r.vi)}”</p></div></div>
         <p class="board hintline">Con sẽ nói câu nào?</p>${askOpts(opts, r, x => qaHTML(x.en))}${hide ? '<button class="btn plain" id="vi4">Xem nghĩa</button>' : ''}</div>`;
       $('#vi4', stage)?.addEventListener('click', ev => { $('.cloud2 .vi3', stage).hidden = false; ev.currentTarget.remove(); });
-      choose($('.topts', stage), () => { slips++; }, b => { b.classList.add('right'); ding(); talkSay(sayable(r.en)); $$('.topts button', stage).forEach(x => x.disabled = true); hud.at(++i); later(() => i < n ? round() : hud.finish(starsBy(slips, 1, 3), doneMsg(slips, `${n} tình huống`)), 2200); });
+      choose($('.topts', stage), () => { slips++; }, b => { b.classList.add('right'); ding(); talkSay(sayable(r.en)); $$('.topts button', stage).forEach(x => x.disabled = true); hud.at(++i); afterSay(() => i < n ? round() : hud.finish(starsBy(slips, 1, 3), doneMsg(slips, `${n} tình huống`)), 2200); });
     };
     round();
   },
@@ -208,7 +208,7 @@ const TPLAY = {
       stage.innerHTML = `${scene('space', [], 'bg')}<div class="arena"><div class="tcard"><span class="gear">${pic('e:⚙️')}</span><p lang="en">${qaHTML(r.en)}</p><small>${esc(r.vi)}</small><button class="btn teal" id="say5">${icon('sound')}Nghe</button></div>
         <p class="board hintline">Câu này nói về việc xảy ra lúc nào?</p><div class="tdoors">${have.map(k => `<button data-ok="${k === r.tense ? 1 : 0}"><span>${pic('e:' + DOORS[k][0])}</span><b>${DOORS[k][1]}</b><small>${TENSE[k]}</small></button>`).join('')}</div></div>`;
       $('#say5', stage).onclick = () => talkSay(sayable(r.en)); later(() => talkSay(sayable(r.en)), 400);
-      choose($('.tdoors', stage), () => { slips++; }, b => { b.classList.add('right'); ding(); $('.tcard', stage).classList.add('warp'); announce(TENSE[r.tense]); hud.at(++i); later(() => i < n ? round() : hud.finish(starsBy(slips, 1, 3), doneMsg(slips, `${n} câu`)), 1600); });
+      choose($('.tdoors', stage), () => { slips++; }, b => { b.classList.add('right'); ding(); $('.tcard', stage).classList.add('warp'); announce(TENSE[r.tense]); hud.at(++i); afterSay(() => i < n ? round() : hud.finish(starsBy(slips, 1, 3), doneMsg(slips, `${n} câu`)), 1600); });
     };
     round();
   },
@@ -227,7 +227,7 @@ const TPLAY = {
       box.innerHTML = askOpts(opts, x, y => `${talkHTML(y.a)}${C.lv.id === 'a7' ? '' : `<small>${esc(y.va)}</small>`}`);
       choose($('.topts', box), () => { slips++; rally = 0; score.textContent = ''; }, b => {
         b.classList.add('right'); ding(); ball.className = 'ball2 back'; talkSay(talkText(x.a)); score.textContent = `${++rally} lượt liên tiếp!`; $$('.topts button', box).forEach(y => y.disabled = true);
-        hud.at(++i); later(() => i < n ? round() : hud.finish(starsBy(slips, 1, 3), doneMsg(slips, `${n} lượt hỏi đáp`)), 2000);
+        hud.at(++i); afterSay(() => i < n ? round() : hud.finish(starsBy(slips, 1, 3), doneMsg(slips, `${n} lượt hỏi đáp`)), 2000);
       });
     };
     round();
@@ -250,7 +250,7 @@ const TPLAY = {
         b.disabled = true; b.classList.add('on'); beep([[600 + found * 60, 0, .08]]);
         if (++found < cuts.size) return;
         const line = $('.chopline', stage); line.onclick = null; ding(); talkSay(s); line.classList.add('done3'); hud.at(++i);
-        later(() => i < n ? round() : hud.finish(starsBy(slips, 1, 4), doneMsg(slips, `${n} câu`)), 1800);
+        afterSay(() => i < n ? round() : hud.finish(starsBy(slips, 1, 4), doneMsg(slips, `${n} câu`)), 1800);
       });
     };
     round();
@@ -274,7 +274,7 @@ const TPLAY = {
         reading++; talkSay(sayable(lines[k].en)); b.disabled = true; b.classList.add('used');
         slots[at].innerHTML = `<span class="av">${avatar(lines[k].who)}</span><span class="bub3" lang="en">${talkHTML(lines[k].en)}<small>${esc(lines[k].vi)}</small></span>`;
         if (++at < lines.length) return;
-        ding(); hud.at(++r); later(() => r < n ? round() : hud.finish(starsBy(slips, 1, 4), doneMsg(slips, `${n} truyện tranh`)), 2200);
+        ding(); hud.at(++r); afterSay(() => r < n ? round() : hud.finish(starsBy(slips, 1, 4), doneMsg(slips, `${n} truyện tranh`)), 2200);
       });
     };
     round();
@@ -294,7 +294,7 @@ const TPLAY = {
       choose($('.arena', stage), b => { slips++; if (!simon && !b.classList.contains('freeze')) announce('Moo chưa nói "Moo says" mà!'); }, b => {
         b.classList.add('right'); ding(); $$('.arena button', stage).forEach(x => x.disabled = true);
         if (!simon) announce('Đúng rồi! Moo không nói "Moo says" nên bé đứng yên.');
-        hud.at(++i); later(() => i < n ? round() : hud.finish(starsBy(slips, 1, 3), doneMsg(slips, `${n} lượt Moo bảo`)), 1300);
+        hud.at(++i); afterSay(() => i < n ? round() : hud.finish(starsBy(slips, 1, 3), doneMsg(slips, `${n} lượt Moo bảo`)), 1300);
       });
     };
     round();
@@ -317,7 +317,7 @@ const TPLAY = {
         $('.topts', stage).outerHTML = `<div class="topts words3">${wOpts.map(w => `<button data-ok="${w === x.k[0].show ? 1 : 0}" lang="en">${esc(w)}</button>`).join('')}</div>`;
         choose($('.words3', stage), () => { slips++; }, () => {
           ding(); ws.remove(); fs.innerHTML = qaHTML(x.r.en); talkSay(sayable(x.r.en)); $('.words3', stage).remove(); hint.textContent = 'Lắp xong rồi! Nghe và đọc lại câu nhé.';
-          hud.at(++i); later(() => i < n ? round() : hud.finish(starsBy(slips, 1, 4), doneMsg(slips, `${n} câu`)), 2200);
+          hud.at(++i); afterSay(() => i < n ? round() : hud.finish(starsBy(slips, 1, 4), doneMsg(slips, `${n} câu`)), 2200);
         });
       });
     };

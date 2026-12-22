@@ -29,7 +29,7 @@ potato|n|pəˈteɪtoʊ|khoai tây|I'd like a baked potato.|Cho tôi một củ k
 onion|n|ˈʌnjən|hành tây|The onion makes me cry.|Hành tây làm tôi chảy nước mắt.|🧅
 cucumber|n|ˈkjuːkʌmbər|dưa chuột|Cucumber is cool and fresh.|Dưa chuột mát và tươi.|🥒
 corn|n|kɔːrn|ngô, bắp|We grilled corn on the beach.|Chúng tôi nướng ngô ngoài biển.|🌽
-broccoli|n|ˈbrɑːkəli|súp lơ xanh|My son hates broccoli.|Con trai tôi ghét súp lơ xanh.|🥦
+broccoli|n|ˈbrɑːkəli|súp lơ xanh|Broccoli is good for you.|Súp lơ xanh tốt cho bạn.|🥦
 eggplant|n|ˈeɡplænt|cà tím|Mom fried some eggplant.|Mẹ rán cà tím.|🍆
 # Rau củ khác|forest
 cabbage|n|ˈkæbɪdʒ|bắp cải|We had cabbage soup.|Chúng tôi ăn canh bắp cải.

@@ -15,7 +15,7 @@ function quiz(L, hud, { n, k = L.lv.id === 'a7' ? 4 : 3, cue, draw, win, miss, e
     if (lock || !el || el.disabled) return false;
     if (String(x) !== String(key(T.w))) { el.disabled = true; miss?.(el, x); T.no(el); return false; }
     lock = true; const w = T.w; say(w); const more = T.yes(), ms = win?.(el, w, more) ?? 900;
-    later(() => more ? round() : end ? end(T) : T.end(), ms); return true;
+    afterSay(() => more ? round() : end ? end(T) : T.end(), ms); return true;
   };
   return { T, round, pick, get lock() { return lock; } };
 }
@@ -224,7 +224,7 @@ Object.assign(PLAY, {
         for (let j = 0; j < order.length; j++) {
           const d = dots[j]; if (d.classList.contains('done')) continue;
           d.classList.add('now'); d.innerHTML = noVoice() ? face(order[j], L) : icon('sound');
-          await new Promise(ok => { say(order[j], { onEnd: ok }); later(ok, 2600); }); await wait(300);
+          await heard(order[j]); await wait(300);
           d.classList.remove('now'); d.innerHTML = '';
         }
         dots[at]?.classList.add('now'); lock = false; re.disabled = false;
@@ -260,7 +260,7 @@ Object.assign(PLAY, {
     const arrive = () => {
       const w = items.get(pos); if (!w) return; const el = $(`.shell[data-i="${pos}"]`, reef); goal = null;
       if (w !== T.w) return T.no(el);
-      busy = true; el.classList.add('got'); say(w); const more = T.yes(); later(() => more ? round() : T.end(), 900);
+      busy = true; el.classList.add('got'); say(w); const more = T.yes(); afterSay(() => more ? round() : T.end(), 900);
     };
     const walk = (d, quiet) => {
       if (busy) return; const [x, y] = DIR[d], cx = pos % C + x, cy = (pos / C | 0) + y;
@@ -384,7 +384,7 @@ Object.assign(PLAY, {
       const me = ++tok; out.innerHTML = [...w].map(() => '<span class="hole2">&nbsp;</span>').join(''); re.disabled = true; await wait(500);
       for (let i = 0; i < w.length; i++) {
         if (me !== tok) return; const s = out.children[i]; s.textContent = w[i]; s.className = 'pop2';
-        await new Promise(ok => { say(w[i].toUpperCase(), { onEnd: ok }); later(ok, 1500); }); await wait(200);
+        await heard(w[i].toUpperCase()); await wait(200);
       }
       if (me === tok) re.disabled = false;
     };

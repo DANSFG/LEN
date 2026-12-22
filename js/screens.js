@@ -39,6 +39,7 @@ function learn(gid) {
   const gs = GROUPS.filter(g => TOPICS.some(t => t.group === g.id)), on = gs.find(g => String(g.id) === gid);
   app.className = 'learnpage';
   app.innerHTML = `${topBar('Luyện từ', '')}<p class="lead2">Chọn nhóm, rồi chọn chủ đề. Mỗi chủ đề có 10 chặng, mỗi chặng 20 bài.</p>
+    <nav class="starters" aria-label="Bắt đầu từ đây"><a href="#abc"><b lang="en">Aa</b><span>Bảng chữ cái<small>${abcSeen()}/26 chữ</small></span></a><a href="#basics"><b>${pic('e:👋')}</b><span>Từ nền tảng<small>hi, I, you, is, this...</small></span></a></nav>
     <nav class="chips" aria-label="Nhóm chủ đề">${[{ id: '', vi: 'Tất cả' }, ...gs].map(g => `<a href="#learn${g.id === '' ? '' : '-' + g.id}" ${(on ? on.id === g.id : g.id === '') ? 'aria-current="page"' : ''}>${g.vi}</a>`).join('')}</nav>
     <section class="river" aria-label="Chọn chủ đề">${(on ? [on] : gs).map(g => { const list = TOPICS.filter(t => t.group === g.id); return `<h2>${g.vi}<small>${g.note}, ${list.length} chủ đề</small></h2>${list.map(t => `<a class="pad" href="#${t.id}"><span class="leaf">${t.cover.map(x => pic(x)).join('')}</span><b>${t.vi}</b><span class="count">${topicDone(t)}/${LESSONS} bài</span>${bar(topicDone(t), LESSONS)}</a>`).join('')}`; }).join('')}</section>`;
 }
@@ -74,7 +75,7 @@ function play(t, u, act) {
     at: n => { [...pips.children].forEach((x, i) => x.className = i < n ? 'on' : i === n ? 'cur' : ''); pips.setAttribute('aria-label', `Đã xong ${n} trên ${pips.children.length}`); },
     finish(stars, msg) {
       if (hud.over) return;
-      hud.over = true; hud.at(pips.children.length); cleanup(); fanfare();
+      hud.over = true; hud.at(pips.children.length); cleanup(true); fanfare();
       if (free) return again(stars, msg);
       const was = unitDone(t, u), k = starKey(t, u, act.id); S.stars[k] = Math.max(S.stars[k] || 0, stars); save();
       const cup = was < PER_UNIT && unitDone(t, u) === PER_UNIT, nx = plan[at + 1];
@@ -180,12 +181,18 @@ function parents() {
     ${hard.length ? `<ul class="hard">${hard.map(([w, vi]) => { const s = stat(w), q = Math.round(s.ok / (s.ok + s.no) * 100); return `<li>${picOf(ROWS.get(w))}<span><b lang="en">${w}</b> ${vi}</span><i><u style="width:${q}%"></u></i><span class="num">đúng ${s.ok}, sai ${s.no}</span></li>`; }).join('')}</ul>` : `<p>${seen.length ? 'Bé chưa nhầm từ nào.' : 'Chưa có dữ liệu. Danh sách sẽ hiện ra sau khi bé chơi trò chơi đầu tiên.'}</p>`}
     <h2>Giao diện</h2>
     <div class="themepick">${THEMES.map(([id, vi, art]) => `<button data-theme="${id}" aria-pressed="${(S.theme || 'light') === id}">${pic(art)}<b>${vi}</b></button>`).join('')}</div>
+    <h2>Giọng đọc</h2>
+    <p class="novoice2">Máy này chưa có giọng đọc tiếng Anh nên app chỉ hiện chữ. Ba mẹ mở cài đặt giọng đọc của máy, chọn bộ đọc của Google và tải giọng tiếng Anh, rồi mở lại app.</p>
+    <div class="themepick voicepick">${[['words', 'Rõ từng từ', 'Nghỉ một chút sau mỗi từ'], ['flow', 'Liền mạch', 'Đọc cả câu như khi nói chuyện']].map(([id, vi, note]) => `<button data-speech="${id}" aria-pressed="${(S.speech || 'words') === id}"><b>${vi}</b><small>${note}</small></button>`).join('')}</div>
+    ${NATIVE?.settings ? '<div class="row"><button class="btn plain" id="ttsset">Mở cài đặt giọng đọc của máy</button></div>' : ''}
     <h2>Tốc độ đọc</h2>
-    <div class="speed"><label for="rate">Chậm</label><input type="range" id="rate" min="0.5" max="1.1" step="0.05" value="${S.rate}" aria-label="Tốc độ đọc"><span>Nhanh</span><button class="btn teal" id="try">${icon('sound')}Nghe thử</button></div>
+    <div class="speed"><label for="rate">Chậm</label><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.rate}" aria-label="Tốc độ đọc"><span>Nhanh</span><button class="btn teal" id="try">${icon('sound')}Nghe thử</button></div>
     <h2>Xóa kết quả</h2><p>Sao, hình dán và thống kê được lưu trong trình duyệt của máy này.</p>
     <div class="row" id="wipe"><button class="btn plain" id="ask">Xóa và học lại từ đầu</button></div>`;
   $$('.agepick button').forEach(b => b.onclick = () => { const y = scrollY; setAge(b.dataset.age); parents(); scrollTo(0, y); $(`[data-age=${S.age}]`).focus({ preventScroll: true }); });
   $$('.themepick button').forEach(b => b.onclick = () => { const y = scrollY; S.theme = b.dataset.theme; save(); applyTheme(); parents(); scrollTo(0, y); });
+  $$('.voicepick button').forEach(b => b.onclick = () => { S.speech = b.dataset.speech; save(); $$('.voicepick button').forEach(x => x.setAttribute('aria-pressed', x === b)); say('The cat is in the tree.'); });
+  if ($('#ttsset')) $('#ttsset').onclick = () => NATIVE.settings();
   $('#rate').oninput = ev => { S.rate = +ev.target.value; save(); };
   $('#try').onclick = () => say('The cat is in the tree.');
   $('#ask').onclick = () => {
@@ -210,7 +217,7 @@ function route() {
   const act = t && t.units[u] && unitPlan(t, u).find(x => x.act.id === d)?.act;
   const ft = b === 'mix' ? MIX : TOPICS.find(x => x.id === b);
   if (a === 'talk') { const tt = TOPICS.find(x => x.id === b && TALK[x.id]), g = TGAMES.find(x => x.id === d); if (tt && g) talkPlay(tt, g); else if (tt) talkTopic(tt); else talkHome(b); }
-  else if (a === 'learn') learn(b);
+  else if (a === 'learn') learn(b); else if (a === 'abc') abc(b);
   else if (a === 'games') { if (ft && FREE.includes(d) && canPlay(ft, d)) play(ft, null, actOf(d)); else games(b); }
   else if (a === 'words') words(b); else if (a === 'album') album(b);
   else if (act) play(t, u, act); else if (t && t.units[u]) unit(t, u); else if (t) topic(t); else if (a === 'parents') parents(); else home();
@@ -224,7 +231,7 @@ tabs.innerHTML = [['', 'Trang chủ', 'e:🏠'], ['learn', 'Luyện từ', 'e:�
 document.body.append(tabs);
 function syncTabs(a) {
   const bare = /^(play|ages)/.test(app.className); document.body.classList.toggle('bare', bare); tabs.hidden = bare;
-  const cur = ['learn', 'games', 'talk', 'words'].includes(a) ? a : TOPICS.some(x => x.id === a) ? 'learn' : a ? '' : 'home';
+  const cur = ['learn', 'games', 'talk', 'words'].includes(a) ? a : a === 'abc' || TOPICS.some(x => x.id === a) ? 'learn' : a ? '' : 'home';
   tabs.querySelectorAll('a').forEach(x => x.dataset.tab === cur ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
 }
 addEventListener('hashchange', () => { route(); app.focus({ preventScroll: true }); });

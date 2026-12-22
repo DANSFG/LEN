@@ -8,10 +8,13 @@ const announce = t => { $('#live').textContent = t; };
 
 /* ---------- Tiến độ ---------- */
 const KEY = 'nghe-moo-v1';
-const blank = () => ({ age: null, stars: {}, words: {}, rate: .8 });
-let S = blank();
-try { S = { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch (_) {}
+const blank = () => ({ age: null, stars: {}, words: {}, rate: .8, speech: 'words', v: 2 });
+let S = blank(), had = {};
+try { had = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; S = { ...blank(), ...had }; } catch (_) {}
+for (const k of ['stars', 'words']) if (!S[k] || typeof S[k] !== 'object') S[k] = {}; // dữ liệu lưu bị hỏng thì vẫn mở được app
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+// Bản đầu đặt tốc độ .6 cho bé 3–4 tuổi, nghe bị kéo dài: đổi sang .7 nếu ba mẹ chưa tự chỉnh.
+if (S.age && !had.v) { if (S.rate === .6) S.rate = .7; if (S.rate === .95) S.rate = .9; save(); }
 const stat = w => S.words[w] || { ok: 0, no: 0 };
 const mark = (w, ok) => { const s = { ...stat(w) }; ok ? s.ok++ : s.no++; S.words[w] = s; save(); };
 const STICKER_AT = 3;
@@ -33,7 +36,7 @@ const loop = f => {
   const stop = () => { on = false; cancelAnimationFrame(id); };
   onLeave(stop); return stop;
 };
-const cleanup = () => { const b = bin; bin = []; b.forEach(f => f()); hush(); };
+const cleanup = (finish = false) => { const b = bin; bin = []; b.forEach(f => f()); if (finish) letFinish(); else hush(); };
 
 /* ---------- Giọng đọc tiếng Anh ---------- */
 const synth = window.speechSynthesis;
@@ -50,49 +53,96 @@ function pickVoice() {
   voice = [...en].sort((a, b) => rank(a) - rank(b))[0] || null;
   document.documentElement.classList.toggle('novoice', noVoice());
 }
-const noVoice = () => !NATIVE && (!synth || (!voice && (voicesSeen > 0 || waited)));
+// Trong app Android, status() = 2 là máy chưa có giọng đọc tiếng Anh.
+const noVoice = () => NATIVE ? NATIVE.status?.() === 2 : (!synth || (!voice && (voicesSeen > 0 || waited)));
+window.__ttsState = () => pickVoice();
 if (synth) { pickVoice(); synth.addEventListener?.('voiceschanged', pickVoice); }
 setTimeout(() => { waited = true; pickVoice(); }, 2500);
 
-let sayToken = 0, sayTimers = [], utter = null;
-function hush() { sayToken++; sayTimers.forEach(clearTimeout); sayTimers = []; if (NATIVE) NATIVE.stop(); else if (synth) synth.cancel(); }
-// onWord(i) báo đang đọc tới chữ thứ i (để tô sáng trong truyện).
-function say(text, { rate = S.rate, onWord, onEnd } = {}) {
+// Cách đọc câu: 'words' (mặc định) đọc rời từng từ, giữa hai từ có quãng nghỉ; 'flow' đọc liền mạch cả câu.
+const byWord = () => S.speech !== 'flow';
+// Từ có hai cách đọc: phải đi cùng từ bên cạnh thì máy mới đoán đúng cách đọc.
+const TWO_SOUNDS = /^(read|live|lives|close|wind|tear|lead|use|bow)$/i;
+// Chia câu thành các tiếng đọc rời. "a", "an" đi liền từ sau (đọc riêng thì máy đọc thành tên chữ cái A).
+function sayParts(text) {
+  const ws = text.split(' '), out = []; let glue = false;
+  ws.forEach((w, i) => {
+    if (!/[a-z0-9]/i.test(w)) return;
+    const bare = w.replace(/[^\w']/g, ''), last = out[out.length - 1];
+    const join = last && !/[.!?,;:]$/.test(last.t) && (glue || TWO_SOUNDS.test(bare));
+    if (join) { last.t += ' ' + w; last.n++; } else out.push({ t: w, i, n: 1 });
+    glue = /^an?$/i.test(w);
+  });
+  // Quãng nghỉ sau mỗi tiếng: ngắn giữa hai từ, dài hơn ở dấu phẩy và cuối câu.
+  out.forEach(p => { p.gap = /[.!?]["']?$/.test(p.t) ? 480 : /[,;:]$/.test(p.t) ? 330 : 140; });
+  return out;
+}
+const guessMs = (text, rate) => text.split(' ').reduce((t, w) => t + (170 + w.length * 55) / rate, 0);
+
+let sayToken = 0, sayTimers = [], utter = null, speaking = false, sayNext = null, quietAt = 0, touchAt = -1e9;
+for (const ev of ['pointerdown', 'pointerup', 'click', 'keydown']) addEventListener(ev, () => { touchAt = performance.now(); }, true);
+function hush() { sayToken++; speaking = false; sayNext = null; sayTimers.forEach(clearTimeout); sayTimers = []; if (NATIVE) NATIVE.stop(); else if (synth) synth.cancel(); }
+// Làm f sau ms, nhưng nếu Moo còn đang đọc thì đợi đọc xong đã (tối đa thêm 15 giây).
+function afterSay(f, ms) { let left = 150; const go = () => speaking && left-- > 0 ? later(go, 100) : f(); later(go, ms); }
+// Bỏ các lượt đọc đang chờ nhưng để từ đang đọc dở được đọc hết, dùng khi trò chơi kết thúc.
+let sayLast = null;
+const letFinish = () => { sayNext = null; if (sayLast) sayLast.onEnd = sayLast.onWord = null; };
+
+// Đọc một câu hay một từ. onWord(i): đang đọc tới chữ thứ i (để tô sáng trong truyện). onEnd: đọc xong.
+// Bé vừa chạm thì đọc ngay; app tự đọc thì đợi câu trước đọc xong, để hai câu không đè hay cắt nhau.
+function say(text, opt = {}) {
+  text = String(text);
+  if (speaking && performance.now() - touchAt > 250) { sayNext = [text, opt]; return; }
   hush();
-  const me = sayToken, words = text.split(' ');
-  const done = () => { if (me === sayToken) { sayTimers.forEach(clearTimeout); sayTimers = []; onEnd?.(); } };
-  const guess = () => {
-    let t = 0;
-    words.forEach((w, i) => { sayTimers.push(setTimeout(() => me === sayToken && onWord?.(i), t)); t += (170 + w.length * 55) / rate; });
-    return t;
+  const me = sayToken, { rate = S.rate } = opt, job = sayLast = { onWord: opt.onWord, onEnd: opt.onEnd };
+  const at = (f, ms) => { sayTimers.push(setTimeout(() => me === sayToken && f(), ms)); };
+  const words = text.split(' '), many = words.length > 1 && byWord();
+  const parts = many ? sayParts(text) : [{ t: text, i: 0, n: words.length, gap: 0 }];
+  speaking = true;
+  const done = () => {
+    if (me !== sayToken) return;
+    sayTimers.forEach(clearTimeout); sayTimers = []; speaking = false;
+    const nx = sayNext; sayNext = null; job.onEnd?.();
+    if (nx && !speaking) setTimeout(() => { if (me === sayToken) say(...nx); }, 220);
   };
-  if (noVoice()) { sayTimers.push(setTimeout(done, guess() + 200)); return; }
-  if (NATIVE) {
-    // App gọi lại window.__ttsEnd(id) khi đọc xong; máy không đọc được thì vẫn kết thúc sau một lúc.
-    const id = 'u' + me, t = onWord ? guess() : words.reduce((s, w) => s + (170 + w.length * 55) / rate, 0);
-    window.__ttsEnd = k => { if (k === id) done(); };
-    sayTimers.push(setTimeout(done, t * 2 + 3000));
-    NATIVE.speak(text, rate, id);
-    return;
-  }
-  const u = utter = new SpeechSynthesisUtterance(text);
-  u.lang = voice?.lang || 'en-US'; if (voice) u.voice = voice; u.rate = rate; u.pitch = 1.1;
-  let real = false, begun = false;
-  if (onWord) {
-    const begin = () => { if (!begun && me === sayToken) { begun = true; return guess(); } };
-    u.onstart = begin; sayTimers.push(setTimeout(begin, 1500)); // trình duyệt chặn tiếng thì vẫn tô chữ
-    u.onboundary = ev => {
-      if (me !== sayToken || (ev.name && ev.name !== 'word')) return;
-      if (!real) { real = true; sayTimers.forEach(clearTimeout); sayTimers = []; }
-      onWord(text.slice(0, ev.charIndex + 1).split(' ').length - 1);
+  // Tô sáng theo nhịp ước lượng, bắt đầu từ chữ thứ p.i.
+  const light = p => { let t = 0; for (let k = 0; k < p.n; k++) { at(() => job.onWord?.(p.i + k), t); t += guessMs(words[p.i + k] || '', rate); } };
+  const go = k => {
+    if (me !== sayToken) return;
+    if (k >= parts.length) return done();
+    // App bị ẩn đi thì dừng ở đây, mở lại thì đọc tiếp.
+    if (document.hidden) return document.addEventListener('visibilitychange', () => go(k), { once: true });
+    const p = parts[k], est = guessMs(p.t, rate), began = performance.now(); let over = false;
+    // spoken = false: máy không phát được tiếng, vẫn chờ đúng nhịp đọc để bé kịp nhìn chữ.
+    const next = spoken => {
+      if (over || me !== sayToken) return; over = true;
+      sayTimers.forEach(clearTimeout); sayTimers = [];
+      const rest = spoken ? 0 : Math.max(0, est - (performance.now() - began));
+      const gap = k + 1 < parts.length ? p.gap : 0;
+      if (rest + gap) at(() => go(k + 1), rest + gap); else go(k + 1);
     };
-  }
-  // Máy không phát được tiếng: vẫn tô chữ theo nhịp đọc rồi mới kết thúc.
-  u.onend = u.onerror = () => {
-    if (onWord && !begun && me === sayToken) { sayTimers.forEach(clearTimeout); begun = true; sayTimers = []; const t = guess(); sayTimers.push(setTimeout(done, t + 200)); }
-    else done();
+    if (noVoice()) { light(p); at(() => next(false), est + 200); return; }
+    at(() => next(true), est * 2 + 3000); // máy quên báo đọc xong
+    if (NATIVE) {
+      const id = 'u' + me + '.' + k;
+      window.__ttsEnd = x => { if (x === id) next(true); };
+      light(p); NATIVE.speak(p.t, rate, id);
+      return;
+    }
+    const u = utter = new SpeechSynthesisUtterance(p.t);
+    u.lang = voice?.lang || 'en-US'; if (voice) u.voice = voice; u.rate = rate; u.pitch = 1;
+    u.onstart = () => { if (!over && me === sayToken) light(p); };
+    if (!many) u.onboundary = ev => { // đọc cả câu: tô đúng chữ máy đang đọc
+      if (me !== sayToken || over || (ev.name && ev.name !== 'word')) return;
+      if (!u.real) { u.real = true; sayTimers.forEach(clearTimeout); sayTimers = []; at(() => next(true), est * 2 + 3000); }
+      job.onWord?.(text.slice(0, ev.charIndex + 1).split(' ').length - 1);
+    };
+    u.onend = () => next(true);
+    u.onerror = () => { if (!over && me === sayToken) { light(p); next(false); } };
+    synth.speak(u);
   };
-  synth.speak(u);
+  // Đợi tiếng "ting" dứt hẳn rồi mới đọc, để chữ đầu không bị át.
+  at(() => go(0), Math.min(900, Math.max(40, quietAt - performance.now() + 60)));
 }
 
 /* ---------- Tiếng động ---------- */
@@ -101,6 +151,7 @@ function beep(notes) {
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
     if (ac.state === 'suspended') ac.resume();
+    quietAt = Math.max(quietAt, performance.now() + Math.max(...notes.map(([, at, len]) => at + len)) * 1000);
     notes.forEach(([f, at, len]) => {
       const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + at;
       o.type = 'triangle'; o.frequency.value = f;
@@ -111,7 +162,7 @@ function beep(notes) {
 }
 const ding = () => { beep([[660, 0, .16], [880, .09, .22]]); cheer(); };
 const buzz = () => beep([[240, 0, .16], [200, .1, .2]]);
-const fanfare = () => beep([[523, 0, .2], [659, .13, .2], [784, .26, .2], [1047, .39, .45]]);
+const fanfare = () => afterSay(() => beep([[523, 0, .2], [659, .13, .2], [784, .26, .2], [1047, .39, .45]]), 0);
 
 /* ---------- Giao diện ban ngày hoặc ban đêm ---------- */
 // Mặc định ban ngày cho tươi sáng. Ba mẹ đổi trong Góc ba mẹ.

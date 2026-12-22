@@ -16,7 +16,7 @@ const PLAY = {
         </div></div>
         <div class="foot"><button class="btn plain" id="prev" ${i ? '' : 'disabled'}>${icon('back')}Trước</button><button class="btn" id="nextw">${i < t.words.length - 1 ? 'Từ tiếp theo' : 'Xong rồi'}${icon('next')}</button></div>`;
       $('#hear').onclick = $('#listen').onclick = () => say(w);
-      $('#slow').onclick = () => say(w, { rate: .45 });
+      $('#slow').onclick = () => say(w, { rate: .55 });
       $('#sent').onclick = () => say(s);
       $('#prev').onclick = () => go(-1);
       $('#nextw').onclick = () => go(1);
@@ -63,7 +63,7 @@ const PLAY = {
       let locked = false;
       $$('.opts button').forEach(b => b.onclick = () => {
         if (locked) return;
-        if (b.dataset.o === a.a) { locked = true; ding(); b.classList.add('right'); say(a.a); later(() => hud.finish(3 - Math.min(2, slips), `Bé đã đọc xong truyện “${st.en}”.`), 1100); }
+        if (b.dataset.o === a.a) { locked = true; ding(); b.classList.add('right'); say(a.a); afterSay(() => hud.finish(3 - Math.min(2, slips), `Bé đã đọc xong truyện “${st.en}”.`), 1100); }
         else { slips++; buzz(); shake(b); b.disabled = true; say(b.dataset.o); }
       });
       later(() => say(a.q), 250);
@@ -159,7 +159,7 @@ const PLAY = {
           b.disabled = true; slots[k].textContent = ws[k]; slots[k].classList.add('on'); k++; beep([[440 + k * 60, 0, .15]]);
           if (k < ws.length) return;
           mark(w, !bad); ding(); announce('Đúng rồi: ' + en); later(() => say(en), 250);
-          later(() => { if (++i < list.length) round(); else hud.finish(slips <= 1 ? 3 : slips <= 4 ? 2 : 1, `Bé đã xếp đúng ${list.length} câu.`); }, 3000);
+          afterSay(() => { if (++i < list.length) round(); else hud.finish(slips <= 1 ? 3 : slips <= 4 ? 2 : 1, `Bé đã xếp đúng ${list.length} câu.`); }, 3000);
         } else { bad++; slips++; buzz(); shake(b); if (bad % 3 === 0) tiles.find(x => !x.disabled && x.textContent === ws[k]).classList.add('glow'); }
       });
     };

@@ -1,6 +1,8 @@
 // Đợt trò chơi mới: úp ly, cờ thang, thi tài hai bạn, nghe viết, ổ khóa chữ, cào thẻ, phóng to thu nhỏ và chớp mắt.
 // Mỗi trò nhận (L, stage, hud) như các trò khác; phần dùng chung nằm ở arcade.js và fun.js.
 const wait = ms => new Promise(ok => later(ok, ms));
+// Đọc một từ và đợi đọc xong.
+const heard = w => new Promise(ok => { say(w, { onEnd: ok }); later(ok, 6000); });
 // Nút đáp án: chữ ('txt'), hình ('pic') hoặc theo kiểu của bài (để trống).
 const optFace = (w, L, kind) => kind === 'txt' ? word(w) : kind === 'pic' ? pic(w) : face(w, L);
 const optRow = (list, L, kind) => `<div class="opts${list.length === 4 ? ' four' : ''}">${list.map(w => `<button data-w="${w}" aria-label="${w}">${optFace(w, L, kind)}</button>`).join('')}</div>`;
@@ -124,7 +126,7 @@ Object.assign(PLAY, {
         if (!got.includes(null)) check();
       };
       $$('.keys .tile', stage).forEach(b => b.onclick = () => press(b.dataset.l));
-      $('#hearit').onclick = () => say(w); $('#slowit').onclick = () => say(w, { rate: .45 });
+      $('#hearit').onclick = () => say(w); $('#slowit').onclick = () => say(w, { rate: .55 });
       keyer = press; later(() => say(w), 350);
     };
     listen(window, 'keydown', ev => { if (hud.over || ev.ctrlKey || ev.metaKey || ev.altKey) return; if (ev.key === 'Backspace') { ev.preventDefault(); keyer('back'); } else if (/^[a-z]$/i.test(ev.key)) keyer(ev.key.toLowerCase()); });

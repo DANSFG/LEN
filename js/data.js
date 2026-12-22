@@ -63,9 +63,9 @@ const TOPICS = [
 // pop: số bong bóng; speed: tốc độ rơi/bay; twin: lật thẻ hình với hình; ghost: hiện sẵn chữ mờ khi đánh vần;
 // extra: số chữ cái gây nhiễu; spell: số cây cầu; rate: tốc độ giọng đọc.
 const AGES = [
-  { id: 'a3', vi: '3–4 tuổi', note: 'Nhìn và nghe, chưa cần biết chữ', size: 62, pop: 3, speed: .7, twin: true, ghost: true, extra: 0, spell: 3, rate: .6 },
+  { id: 'a3', vi: '3–4 tuổi', note: 'Nhìn và nghe, chưa cần biết chữ', size: 62, pop: 3, speed: .7, twin: true, ghost: true, extra: 0, spell: 3, rate: .7 },
   { id: 'a5', vi: '5–6 tuổi', note: 'Bắt đầu đọc và đánh vần', size: 80, pop: 4, speed: 1, extra: 2, spell: 5, rate: .8 },
-  { id: 'a7', vi: '7–9 tuổi', note: 'Đánh vần nhanh hơn và xếp câu', size: 100, pop: 5, speed: 1.35, extra: 4, spell: 6, rate: .95 }
+  { id: 'a7', vi: '7–9 tuổi', note: 'Đánh vần nhanh hơn và xếp câu', size: 100, pop: 5, speed: 1.35, extra: 4, spell: 6, rate: .9 }
 ];
 
 // Các hoạt động. how: cách chơi; small: cách chơi cho bé 3–4 tuổi nếu khác.
