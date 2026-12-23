@@ -18,7 +18,7 @@ function addTopic(id, en, vi, group, cover, text) {
     const s = line.trim(); if (!s) continue;
     if (s[0] === '#') { const [name, bg] = s.slice(1).trim().split('|'); units.push({ vi: name, bg, words: [] }); continue; }
     const [w, pos, ipa, mean, ex, exVi, art] = s.split('|');
-    const row = [w, mean, ex, exVi, ipa, pos, art || '']; row.group = group;
+    const row = [w, mean, ex, exVi, ipa, pos, art && canShow(art) ? art : '']; row.group = group;
     units[units.length - 1].words.push(row);
   }
   TOPICS.push({ id, en, vi, group, cover: cut(cover).map(x => 'e:' + x), units });

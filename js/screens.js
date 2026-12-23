@@ -66,7 +66,7 @@ function play(t, u, act) {
   const free = u === null, L = free ? freeLesson(t, act.id) : lesson(t, u, act.id), plan = free ? [] : unitPlan(t, u), at = plan.findIndex(x => x.act.id === act.id), no = plan[at]?.no, base = free ? `games-${t.id}` : `${t.id}-${u + 1}`;
   use([...(L.other?.rows || []), ...(t.mixed ? L.words : rowsOf(t))]);
   app.className = 'play ' + (t.mixed ? 'c0' : tone(t));
-  if (!free) { S.last = t.id; save(); }
+  if (!free) { S.last = t.id; S.lastAt = Date.now(); save(); }
   app.innerHTML = `<header class="top"><a class="round" href="#${base}" aria-label="${free ? 'Về góc trò chơi' : `Về chặng ${u + 1}`}">${icon('close')}</a><h1>${act.id === 'story' ? L.story.vi : act.vi}</h1><div class="pips" role="img" aria-label="Tiến độ"></div></header><div class="stage a-${act.id}"></div>`;
   const stage = $('.stage'), pips = $('.pips');
   const hud = {
@@ -187,6 +187,7 @@ function parents() {
     ${NATIVE?.settings ? '<div class="row"><button class="btn plain" id="ttsset">Mở cài đặt giọng đọc của máy</button></div>' : ''}
     <h2>Tốc độ đọc</h2>
     <div class="speed"><label for="rate">Chậm</label><input type="range" id="rate" min="0.6" max="1.1" step="0.05" value="${S.rate}" aria-label="Tốc độ đọc"><span>Nhanh</span><button class="btn teal" id="try">${icon('sound')}Nghe thử</button></div>
+    ${SYNC_HTML}
     <h2>Xóa kết quả</h2><p>Sao, hình dán và thống kê được lưu trong trình duyệt của máy này.</p>
     <div class="row" id="wipe"><button class="btn plain" id="ask">Xóa và học lại từ đầu</button></div>`;
   $$('.agepick button').forEach(b => b.onclick = () => { const y = scrollY; setAge(b.dataset.age); parents(); scrollTo(0, y); $(`[data-age=${S.age}]`).focus({ preventScroll: true }); });
@@ -195,6 +196,7 @@ function parents() {
   if ($('#ttsset')) $('#ttsset').onclick = () => NATIVE.settings();
   $('#rate').oninput = ev => { S.rate = +ev.target.value; save(); };
   $('#try').onclick = () => say('The cat is in the tree.');
+  syncBind(() => { const y = scrollY; parents(); scrollTo(0, y); });
   $('#ask').onclick = () => {
     $('#wipe').innerHTML = `<p>Xóa hết ${total()} sao và hình dán? Không lấy lại được.</p><button class="btn" id="wipeyes">Xóa hết</button><button class="btn plain" id="wipeno">Giữ lại</button>`;
     $('#wipeyes').onclick = () => { S = blank(); save(); location.hash = ''; };

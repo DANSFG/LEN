@@ -815,8 +815,8 @@ a.tpad:hover{transform:translateY(-3px)}
 .answers .topts{margin-top:30px}
 .chopline{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;max-width:min(100%,760px);margin:0;padding:16px 10px;border-radius:22px;background:#fffaf0;color:#24303a;font:700 clamp(26px,5vw,40px)/1.4 "Baloo 2",sans-serif}
 .chopline span{padding:0 1px}
-.cut2{width:14px;border-radius:6px;background:transparent;position:relative}
-.cut2::after{content:"";position:absolute;inset:18% 5px;border-radius:3px;background:#e8dfc4}
+.cut2{width:20px;min-height:44px;border-radius:6px;background:transparent;position:relative}
+.cut2::after{content:"";position:absolute;inset:18% 8px;border-radius:3px;background:#e8dfc4}
 .cut2:hover::after{background:#c9b98d}
 .cut2.on{width:30px}.cut2.on::after{background:var(--red);inset:8% 12px}
 .chopline.done3 .cut2:not(.on){width:0}
@@ -1095,3 +1095,18 @@ body:not(.bare) #app{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 .abcnote{text-align:center;font-size:17px;margin:14px 16px}
 .novoice2{display:none}.novoice .novoice2{display:block}
 .voicepick{grid-template-columns:repeat(2,minmax(0,1fr))}.voicepick small{font:500 14px/1.4 Lexend,sans-serif}
+
+/* ---------- Trò chơi vừa khung màn hình điện thoại ---------- */
+@media(max-width:560px){
+  .scratch:has(.join) .opts button{padding:6px}.scratch:has(.join) .opts .half{width:min(50%,8vh)}
+  .scratch:has(.join) .join{width:min(52vw,25vh,220px)}
+  .court{grid-template-columns:repeat(2,minmax(0,min(170px,16vh)))}
+  .hunt{gap:12px;padding:10px}.hunt .list .pic{width:38px;height:38px}.hunt .list button{padding:6px 8px;align-content:center}.hunt .abc{width:min(100%,56vh)}
+}
+.syncrow{flex-wrap:wrap}.syncmsg{min-height:1.5em;font-weight:600}
+/* Bản web mở trên điện thoại nằm ngang: màn hình quá thấp để chơi */
+@media(orientation:landscape) and (max-height:440px) and (pointer:coarse){
+  body.bare::after{content:"Xoay dọc điện thoại để chơi nhé!";position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:800 26px "Baloo 2",sans-serif;text-align:center}
+}
+.square{padding:7%}.square .pic{width:78%}
+.syncrow,#wipe{margin-top:12px}.syncmsg{margin-top:12px}

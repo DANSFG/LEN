@@ -116,7 +116,7 @@ const ART = {
 };
 
 // Hình vẽ tay nằm trong ART; các từ còn lại dùng hình emoji khai báo trong units.js. 'e:🐸' là emoji bất kỳ.
-const glyph = ch => `<text class="emo" x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="80">${ch}</text>`;
+const glyph = c0 => { const ch = canShow(c0) ? c0 : ALT_EMOJI[c0] || '⭐'; return `<text class="emo" x="50" y="52" text-anchor="middle" dominant-baseline="central" font-size="80">${ch}</text>`; };
 const clean = s => s.split(/[,(]/)[0].trim();
 // Chia chữ thành các dòng ngắn để nằm gọn trong khung hình.
 function lines(s, max) {
@@ -146,13 +146,14 @@ function rowArt(r, bare) {
   return `<text class="emo" x="50" y="${(100 - h) / 2 - 1}" text-anchor="middle" dominant-baseline="central" font-size="${Math.min(66, 98 - h)}">${a}</text><rect x="0" y="${100 - h}" width="100" height="${h}" rx="7" fill="#fffaf0"/>` + textAt(t, size, 100 - h + 3 + size * .56);
 }
 // Khóa hình: một từ; 'e:🐸' emoji bất kỳ; 'a:basket' hình vẽ tay; 'b:happy' hình của từ, không kèm nghĩa.
+const wordGlyph = w => canShow(EMOJI[w] || '') || !WORD[w] ? glyph(EMOJI[w]) : meaning(WORD[w][1]);
 const inner = key => {
   const [n, m] = key.split(':');
   if (n === 'e') return glyph(m);
   if (n === 'a') return ART[m]();
   const w = n === 'b' ? m : key, r = NOW[w];
   if (r) return rowArt(r, n === 'b');
-  return ART[n === 'b' ? m : n] ? (n === 'b' ? ART[m]() : ART[n](m)) : glyph(EMOJI[n === 'b' ? m : n]);
+  return ART[n === 'b' ? m : n] ? (n === 'b' ? ART[m]() : ART[n](m)) : wordGlyph(n === 'b' ? m : n);
 };
 const picOf = r => r.group ? `<svg class="pic" viewBox="0 0 100 100" aria-hidden="true">${rowArt(r, true)}</svg>` : pic(r[0]);
 const pic = (key, cls = '') => `<svg class="pic ${cls}" viewBox="0 0 100 100" aria-hidden="true">${inner(key)}</svg>`;

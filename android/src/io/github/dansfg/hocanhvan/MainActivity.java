@@ -2,6 +2,7 @@ package io.github.dansfg.hocanhvan;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.media.AudioAttributes;
@@ -16,12 +17,16 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.window.OnBackInvokedDispatcher;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Set;
 
@@ -36,11 +41,16 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private WebView web;
     private TextToSpeech tts;
     private volatile boolean ready = false, broken = false;
+    private static final int OPEN = 1, SAVE = 2;
+    private ValueCallback<Uri[]> picked; // trang web đang chờ tệp ba mẹ chọn
+    private String toSave;               // nội dung tệp tiến độ đang chờ chỗ lưu
     private String[] pending; // câu bé bấm nghe trước khi giọng đọc sẵn sàng
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        // Điện thoại: giữ màn hình dọc, vì nằm ngang thì quá thấp để chơi. Máy tính bảng vẫn xoay được.
+        if (getResources().getConfiguration().smallestScreenWidthDp < 600) setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setVolumeControlStream(AudioManager.STREAM_MUSIC); // phím âm lượng chỉnh đúng tiếng của app
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(YELLOW);
@@ -62,6 +72,8 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);              // lưu sao, tiến độ học (localStorage)
         s.setMediaPlaybackRequiresUserGesture(false); // tiếng "ting" khi trả lời đúng
+        s.setUseWideViewPort(true);                // để js/fit.js thu trang vừa màn hình nhỏ
+        s.setLoadWithOverviewMode(true);
         s.setTextZoom(100);                        // giữ bố cục khi máy đặt chữ to
         web.addJavascriptInterface(new Bridge(), "NativeTTS");
         web.setWebViewClient(new WebViewClient() {
@@ -71,6 +83,16 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 if ("file".equals(u.getScheme())) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
                 return true; // liên kết ra ngoài thì mở bằng trình duyệt
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() { // ô chọn tệp tiến độ trong Góc ba mẹ
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (picked != null) picked.onReceiveValue(null);
+                picked = cb;
+                Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                try { startActivityForResult(i, OPEN); } catch (Exception e) { picked = null; return false; }
+                return true;
             }
         });
         if (saved != null) web.restoreState(saved); else web.loadUrl(HOME);
@@ -175,10 +197,49 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
             });
         }
 
+        /** Lưu tệp tiến độ vào chỗ ba mẹ chọn (bộ nhớ máy, Google Drive...), xong thì gọi window.__saved(ok). */
+        @JavascriptInterface
+        public void saveFile(String name, String text) {
+            runOnUiThread(() -> {
+                toSave = text;
+                Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("application/json").putExtra(Intent.EXTRA_TITLE, name);
+                try { startActivityForResult(i, SAVE); } catch (Exception e) { saved(false); }
+            });
+        }
+
         @JavascriptInterface
         public void stop() {
             pending = null;
             if (ready) tts.stop();
+        }
+    }
+
+    private void saved(boolean ok) {
+        toSave = null;
+        web.evaluateJavascript("window.__saved&&window.__saved(" + ok + ")", null);
+    }
+
+    @Override
+    protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
+        Uri u = result == RESULT_OK && data != null ? data.getData() : null;
+        if (code == OPEN && picked != null) {
+            picked.onReceiveValue(u == null ? null : new Uri[]{u});
+            picked = null;
+        } else if (code == SAVE && toSave != null && u != null) {
+            final String text = toSave;
+            new Thread(() -> { // Google Drive có thể chậm: không ghi trên luồng giao diện
+                boolean ok = false;
+                try (OutputStream out = getContentResolver().openOutputStream(u, "wt")) {
+                    out.write(text.getBytes(StandardCharsets.UTF_8));
+                    ok = true;
+                } catch (Exception ignored) { }
+                final boolean done = ok;
+                runOnUiThread(() -> saved(done));
+            }).start();
+        } else if (code == SAVE) {
+            toSave = null; // ba mẹ bấm quay lại, không lưu
         }
     }
 
